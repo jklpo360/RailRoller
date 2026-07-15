@@ -18,13 +18,12 @@ config/name="Rail Roller"
 config/version="0.1.0"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
-run/max_fps=30
+run/max_fps=10
 config/icon="res://icon.svg"
 
 [autoload]
 
 GlobalSignals="*res://scripts/global_signals.gd"
-ControllerIcons="*res://addons/controller_icons/ControllerIcons.gd"
 Settings="*res://scripts/settings.gd"
 SaveLoad="*res://scripts/save_load.gd"
 InputSerializer="*res://scripts/input_serializer.gd"
@@ -39,7 +38,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/controller_icons/plugin.cfg")
+enabled=PackedStringArray()
 
 [input]
 
@@ -82,3 +81,9 @@ Options={
 [internationalization]
 
 locale/translations=PackedStringArray("res://translations/translation_sheet.pt_BR.translation", "res://translations/translation_sheet.en.translation", "res://translations/translation_sheet.es.translation", "res://translations/translation_sheet.jp.translation")
+
+[physics]
+
+common/physics_ticks_per_second=10
+2d/physics_engine="Dummy"
+3d/physics_engine="Dummy"

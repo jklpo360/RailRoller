@@ -7,21 +7,77 @@ class_name KeybindButton
 var primary : bool
 var evicter: bool = false
 
-const CONTROLLER_LABELS: Dictionary = {
-	JoyButton.JOY_BUTTON_A: "A",
-	JoyButton.JOY_BUTTON_B: "B",
-	JoyButton.JOY_BUTTON_X: "X",
-	JoyButton.JOY_BUTTON_Y: "Y",
-	JoyButton.JOY_BUTTON_LEFT_SHOULDER: "LB",
-	JoyButton.JOY_BUTTON_RIGHT_SHOULDER: "RB",
-	JoyButton.JOY_BUTTON_LEFT_STICK: "L3",
-	JoyButton.JOY_BUTTON_RIGHT_STICK: "R3",
-	JoyButton.JOY_BUTTON_DPAD_UP: "↑",
-	JoyButton.JOY_BUTTON_DPAD_DOWN: "↓",
-	JoyButton.JOY_BUTTON_DPAD_LEFT: "←",
-	JoyButton.JOY_BUTTON_DPAD_RIGHT: "→",
-	JoyButton.JOY_BUTTON_START: "Start",
-	JoyButton.JOY_BUTTON_GUIDE: "Select"
+var key_icons: Dictionary = {
+	"Waiting" : load("res://texture/icons/menu_icons/waiting_icon.png"),
+	"Escape": load("res://texture/icons/key_icons/escape_icon.png"),
+	"F1": load("res://texture/icons/key_icons/f1_icon.png"),
+	"F2": load("res://texture/icons/key_icons/f2_icon.png"),
+	"F3": load("res://texture/icons/key_icons/f3_icon.png"),
+	"F4": load("res://texture/icons/key_icons/f4_icon.png"),
+	"F5": load("res://texture/icons/key_icons/f5_icon.png"),
+	"F6": load("res://texture/icons/key_icons/f6_icon.png"),
+	"F7": load("res://texture/icons/key_icons/f7_icon.png"),
+	"F8": load("res://texture/icons/key_icons/f8_icon.png"),
+	"F9": load("res://texture/icons/key_icons/f9_icon.png"),
+	"F10": load("res://texture/icons/key_icons/f10_icon.png"),
+	"F11": load("res://texture/icons/key_icons/f11_icon.png"),
+	"F12": load("res://texture/icons/key_icons/f12_icon.png"),
+	"QuoteLeft": load("res://texture/icons/key_icons/tilda_icon.png"),
+	"CapsLock" : load("res://texture/icons/key_icons/caps_lock_icon.png"),
+	"Shift" : load("res://texture/icons/key_icons/shift.png"),
+	"Ctrl" : load("res://texture/icons/key_icons/control_icon.png"),
+	"Windows": load("res://texture/icons/key_icons/windows.png"),
+	"Alt": load("res://texture/icons/key_icons/alt.png"),
+	"Menu": load("res://texture/icons/key_icons/menu.png"),
+	"Space": load("res://texture/icons/key_icons/space.png"),
+	"Minus": load("res://texture/icons/key_icons/minus_icon.png"),
+	"Equal": load("res://texture/icons/key_icons/equals_icon.png"),
+	"Backspace" : load("res://texture/icons/key_icons/backspace_icon.png"),
+	"BracketLeft" : load("res://texture/icons/key_icons/left_bracket_icon.png"),
+	"BracketRight" : load("res://texture/icons/key_icons/right_bracket_icon.png"),
+	"BackSlash" : load("res://texture/icons/key_icons/backslash_icon.png"),
+	"Semicolon" : load("res://texture/icons/key_icons/semicolon_icon.png"),
+	"Apostrophe" : load("res://texture/icons/key_icons/apostraphe_icon.png"),
+	"Enter" : load("res://texture/icons/key_icons/enter_icon.png"),
+	"Comma" : load("res://texture/icons/key_icons/comma_icon.png"),
+	"Period" : load("res://texture/icons/key_icons/period_icon.png"),
+	"Slash" : load("res://texture/icons/key_icons/slash_icon.png"),
+	"Insert": load("res://texture/icons/key_icons/insert.png"),
+	"Delete": load("res://texture/icons/key_icons/delete_icon.png"),
+	"Home": load("res://texture/icons/key_icons/home.png"),
+	"End": load("res://texture/icons/key_icons/end.png"),
+	"PageUp": load("res://texture/icons/key_icons/page_up.png"),
+	"PageDown": load("res://texture/icons/key_icons/page_down.png"),
+	"Up": load("res://texture/icons/key_icons/up.png"),
+	"Down": load("res://texture/icons/key_icons/down.png"),
+	"Left": load("res://texture/icons/key_icons/left.png"),
+	"Right": load("res://texture/icons/key_icons/right.png"),
+	"Kp 1": load("res://texture/icons/key_icons/numpad_1.png"),
+	"Kp 2": load("res://texture/icons/key_icons/numpad_2.png"),
+	"Kp 3": load("res://texture/icons/key_icons/numpad_3.png"),
+	"Kp 4": load("res://texture/icons/key_icons/numpad_4.png"),
+	"Kp 5": load("res://texture/icons/key_icons/numpad_5.png"),
+	"Kp 6": load("res://texture/icons/key_icons/numpad_6.png"),
+	"Kp 7": load("res://texture/icons/key_icons/numpad_7.png"),
+	"Kp 8": load("res://texture/icons/key_icons/numpad_8.png"),
+	"Kp 9": load("res://texture/icons/key_icons/numpad_9.png"),
+	"Kp 0": load("res://texture/icons/key_icons/numpad_0.png"),
+	"Kp Period": load("res://texture/icons/key_icons/numpad_period.png"),
+	"Kp Equals": load("res://texture/icons/key_icons/numpad_equals.png"),
+	"Kp Enter": load("res://texture/icons/key_icons/numpad_enter.png"),
+	"Kp Plus": load("res://texture/icons/key_icons/numpad_plus.png"),
+	"Kp Add": load("res://texture/icons/key_icons/numpad_plus.png"),
+	"Kp Minus": load("res://texture/icons/key_icons/numpad_minus.png"),
+	"Kp Subtract": load("res://texture/icons/key_icons/numpad_minus.png"),
+	"Kp Multiply": load("res://texture/icons/key_icons/numpad_asterisk.png"),
+	"Kp Divide": load("res://texture/icons/key_icons/numpad_divide.png"),
+	"NumLock": load("res://texture/icons/key_icons/num_lock.png"),
+	"ScrollLock": load("res://texture/icons/key_icons/scroll_lock.png"),
+	"Yen": load("res://texture/icons/key_icons/yen_icon.png"),
+	"VolumeMute": load("res://texture/icons/key_icons/mute.png"),
+	"VolumeDown": load("res://texture/icons/key_icons/volume_down.png"),
+	"VolumeUp": load("res://texture/icons/key_icons/volume_up.png"),
+	"Pause": load("res://texture/icons/key_icons/pause.png")
 }
 
 func _ready():
@@ -38,7 +94,7 @@ func _toggled(toggled_on: bool):
 	
 	if toggled_on:
 		text = ""
-		icon = ControllerIcons.key_icons.get("Waiting")
+		icon = key_icons.get("Waiting")
 		return
 	
 	if action_event_index >= InputMap.action_get_events(action).size():
@@ -47,50 +103,12 @@ func _toggled(toggled_on: bool):
 		return
 	
 	var input = InputMap.action_get_events(action)[action_event_index]
-	if input is InputEventJoypadButton:
-		if CONTROLLER_LABELS.has(input.button_index):
-			text = CONTROLLER_LABELS.get(input.button_index)
-			if ControllerIcons.key_icons.has(text):
-				icon = ControllerIcons.key_icons.get(text)
-				text = ""
-				GlobalSignals.change_keybind.emit(
-					player, 
-					primary,
-					false,
-					icon
-				)
-			else:
-				icon = null
-				GlobalSignals.change_keybind.emit(
-					player, 
-					primary,
-					true,
-					text
-				)
-		else:
-			text = "Button " + str(input.button_index)
-			if ControllerIcons.key_icons.has(text):
-				icon = ControllerIcons.key_icons.get(text)
-				text = ""
-				GlobalSignals.change_keybind.emit(
-					player, 
-					primary,
-					false,
-					icon
-				)
-			else:
-				icon = null
-				GlobalSignals.change_keybind.emit(
-					player, 
-					primary,
-					true,
-					text
-				)
-	elif InputEventKey:
+	if input is InputEventKey:
 		if input.physical_keycode != 0:
 			text = OS.get_keycode_string(input.physical_keycode)
-			if ControllerIcons.key_icons.has(text):
-				icon = ControllerIcons.key_icons.get(text)
+			print(text)
+			if key_icons.has(text):
+				icon = key_icons.get(text)
 				text = ""
 				GlobalSignals.change_keybind.emit(
 					player, 
@@ -108,8 +126,9 @@ func _toggled(toggled_on: bool):
 				)
 		else:
 			text = OS.get_keycode_string(input.keycode)
-			if ControllerIcons.key_icons.has(text):
-				icon = ControllerIcons.key_icons.get(text)
+			print(text)
+			if key_icons.has(text):
+				icon = key_icons.get(text)
 				text = ""
 				GlobalSignals.change_keybind.emit(
 					player, 
@@ -130,7 +149,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if !InputMap.has_action(action) or !is_pressed():
 		return
 	
-	if event.is_pressed() and (event is InputEventKey or event is InputEventJoypadButton):
+	if event.is_pressed() and (event is InputEventKey):
 		var action_events_list = InputMap.action_get_events(action)
 		if action_event_index < action_events_list.size():
 			InputMap.action_erase_event(action, action_events_list[action_event_index])

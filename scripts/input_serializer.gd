@@ -64,12 +64,4 @@ func string_to_input_event(text: String) -> InputEvent:
 					output.set_echo(true)
 				_:
 					print("InputSerializer: unhandled echo value")
-		#"InputEventAction":
-		#	output = InputEventAction.new()
-		#"InputEventJoypadButton":
-		#	output = InputEventJoypadButton.new()
-		#"InputEventJoypadMotion":
-		#	output = InputEventJoypadMotion.new()
-		_:
-			print("InputSerializer: unhandled InputEvent type")
 	return output

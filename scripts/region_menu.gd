@@ -64,6 +64,7 @@ func _on_south_east_pressed() -> void:
 var minimized = false
 
 func _on_minimize_pressed() -> void:
+	Engine.max_fps = 30
 	minimized = true
 
 func _input(event):
@@ -88,8 +89,9 @@ func _process(delta: float) -> void:
 	else:
 		if alpha > 0:
 			alpha -= delta * animation_speed
-			if alpha < 0:
+			if alpha <= 0:
 				alpha = 0
+				Engine.max_fps = 10
 			scale = lerp(starting_scale, ending_scale, alpha)
 			position = lerp(starting_offset, ending_offset, alpha)
 		

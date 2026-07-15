@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://5dq247v4vej0" path="res://scripts/main.gd" id="1_l2tty"]
 [ext_resource type="Texture2D" uid="uid://0objvwwi3byj" path="res://texture/backgrounds/transparent_mask.png" id="2_jbj1t"]
 [ext_resource type="Texture2D" uid="uid://dvs0s20v7vq2p" path="res://texture/backgrounds/start_menu_texture.png" id="2_tipki"]
-[ext_resource type="Texture2D" uid="uid://ctahh828rxlvg" path="res://texture/player_number_selection_background.png" id="2_ygcbu"]
 [ext_resource type="Script" uid="uid://dbvryul7nt3ew" path="res://scripts/region_menu.gd" id="3_4dcsq"]
 [ext_resource type="Theme" uid="uid://b48pku5j8f87a" path="res://theme/title.tres" id="3_85g3d"]
 [ext_resource type="LabelSettings" uid="uid://bx1wvf64otkeh" path="res://theme/title_label.tres" id="4_jbj1t"]
@@ -157,7 +156,7 @@ follow_viewport_enabled = true
 position = Vector2(0, -100)
 scale = Vector2(960, -540)
 mesh = SubResource("QuadMesh_1gr3v")
-texture = ExtResource("2_ygcbu")
+texture = ExtResource("9_choun")
 
 [node name="2" type="Button" parent="PlayerNumberMenu/NumPlayersCanvas" unique_id=1876134398]
 offset_left = -440.0
