@@ -1,5 +1,6 @@
 extends Node2D
 
+# Emits the chosen player count (2-6), or 0 if the menu was closed without a choice.
 signal response
 
 func _on_x_pressed() -> void:

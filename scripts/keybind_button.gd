@@ -1,11 +1,15 @@
 extends Button
 class_name KeybindButton
 
+# A toggleable button representing one InputEvent slot (primary or secondary) bound to `action`
+# for a given `player`. Clicking it arms "waiting for key" mode; the next key press rebinds
+# the action to that key and evicts any other button showing the same key.
 @export var action : String
 @export var action_event_index : int = 0
 @export var player: int
-var primary : bool
-var evicter: bool = false
+var primary : bool # true if this is the action's 0th (primary) bound event, false if secondary
+var evicter: bool = false # true for one frame on the button that just triggered an eviction,
+	# so it doesn't also evict itself when it receives its own evict_duplicate_keybind_action_index
 
 var key_icons: Dictionary = {
 	"Waiting" : load("res://texture/icons/menu_icons/waiting_icon.png"),
@@ -83,43 +87,54 @@ var key_icons: Dictionary = {
 func _ready():
 	primary = action_event_index == 0
 	toggle_mode = true
+	# Initializes the displayed text/icon from whatever is currently bound to this action slot.
 	_toggled(false)
 	GlobalSignals.change_keybind.connect(_on_change_keybind, ConnectFlags.CONNECT_PERSIST)
 	GlobalSignals.evict_duplicate_keybind_action_index.connect(_on_evict_duplicate_keybind_action_index, ConnectFlags.CONNECT_PERSIST)
 	GlobalSignals.bump_keybind_action_index.connect(_on_bump_action_index, ConnectFlags.CONNECT_PERSIST)
 
+# Refreshes this button's label to reflect the action's current binding, and (when settling
+# on a real binding) broadcasts it so other buttons can evict themselves if they show the
+# same key/icon. Called both when the toggle state changes and after a new key is bound.
 func _toggled(toggled_on: bool):
 	if !action or !InputMap.has_action(action):
 		return
-	
+
 	if toggled_on:
+		# Button just got pressed: show the "waiting for input" placeholder until a key arrives.
 		text = ""
 		icon = key_icons.get("Waiting")
 		return
-	
+
 	if action_event_index >= InputMap.action_get_events(action).size():
+		# This slot (e.g. the secondary binding) has no event bound yet: show nothing.
 		text = ""
 		icon = null
 		return
-	
+
 	var input = InputMap.action_get_events(action)[action_event_index]
 	if input is InputEventKey:
+		# Physical keycode is layout-independent (position on keyboard); prefer it when set,
+		# otherwise fall back to the layout-dependent keycode.
 		if input.physical_keycode != 0:
 			text = OS.get_keycode_string(input.physical_keycode)
 			print(text)
 			if key_icons.has(text):
+				# Known key: show its icon instead of raw text, and tell other buttons what
+				# icon now represents this binding so they can detect duplicates.
 				icon = key_icons.get(text)
 				text = ""
 				GlobalSignals.change_keybind.emit(
-					player, 
+					player,
 					primary,
 					false,
 					icon
 				)
 			else:
+				# No icon asset for this key: fall back to showing its name as text.
 				icon = null
 				GlobalSignals.change_keybind.emit(
-					player, 
+					player,
 					primary,
 					true,
 					text
@@ -131,7 +146,7 @@ func _toggled(toggled_on: bool):
 				icon = key_icons.get(text)
 				text = ""
 				GlobalSignals.change_keybind.emit(
-					player, 
+					player,
 					primary,
 					false,
 					icon
@@ -139,21 +154,25 @@ func _toggled(toggled_on: bool):
 			else:
 				icon = null
 				GlobalSignals.change_keybind.emit(
-					player, 
+					player,
 					primary,
 					true,
 					text
 				)
 
+# Captures the next key press while this button is toggled on (waiting for input) and binds
+# it to this action slot, replacing whatever was there before.
 func _unhandled_input(event: InputEvent) -> void:
 	if !InputMap.has_action(action) or !is_pressed():
 		return
-	
+
 	if event.is_pressed() and (event is InputEventKey):
 		var action_events_list = InputMap.action_get_events(action)
 		if action_event_index < action_events_list.size():
 			InputMap.action_erase_event(action, action_events_list[action_event_index])
-		
+
+		# New event is appended, so its index is always the last one, regardless of what
+		# action_event_index was before (matters if this slot previously had no binding).
 		InputMap.action_add_event(action, event)
 		action_event_index = InputMap.action_get_events(action).size() - 1
 		evicter = true
@@ -162,10 +181,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		release_focus()
 
 func _input(event: InputEvent):
+	# Clicking elsewhere with the mouse cancels "waiting for input" mode without rebinding.
 	if event.is_pressed() and event is InputEventMouseButton:
 		button_pressed = false
 		release_focus()
 
+# Broadcast whenever some other button's binding just changed and settled on `contents`
+# (text or icon). Any button on a *different* action showing the exact same label/icon is a
+# now-duplicate key binding and must clear itself and drop its own InputMap event so the same
+# physical key isn't bound to two actions at once.
 func _on_change_keybind(player: int, primary: bool, is_text: bool, contents) -> void:
 	if not (player == self.player and primary == self.primary):
 		if is_text:
@@ -176,6 +200,9 @@ func _on_change_keybind(player: int, primary: bool, is_text: bool, contents) -> 
 					if action_event_index < action_events_list.size():
 						InputMap.action_erase_event(action, action_events_list[action_event_index])
 					if action_event_index == 0 and InputMap.action_get_events(action).size() > 0:
+						# Slot 0 was cleared but a secondary event still exists at index 1;
+						# 2 is a sentinel meaning "point past the end, no event for this slot"
+						# until _on_bump_action_index below shifts it down to the real index 1.
 						action_event_index = 2
 						GlobalSignals.bump_keybind_action_index.emit(self.player)
 		else:
@@ -189,9 +216,13 @@ func _on_change_keybind(player: int, primary: bool, is_text: bool, contents) -> 
 						action_event_index = 2
 						GlobalSignals.bump_keybind_action_index.emit(self.player)
 
+# Fired by the button that just captured a new key, for every other button sharing its
+# action_event_index within the same player (i.e. the button's primary/secondary counterpart
+# on the same action). Since there are only ever 2 slots (0 and 1), swaps to the other one.
 func _on_evict_duplicate_keybind_action_index(player: int, action_index: int):
 	if player == self.player and action_index == action_event_index:
 		if evicter:
+			# This is the button that triggered the signal itself; ignore its own broadcast.
 			evicter = false
 		else:
 			if action_event_index == 0:
@@ -201,6 +232,8 @@ func _on_evict_duplicate_keybind_action_index(player: int, action_index: int):
 			else:
 				print("invalid action event index was found while trying to evict!")
 
+# Shifts the sentinel index (see _on_change_keybind) back down to the real remaining slot
+# once the InputMap events array has actually shrunk by one.
 func _on_bump_action_index(player):
 	if self.player == player:
 		action_event_index -= 1

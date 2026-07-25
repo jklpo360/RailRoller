@@ -925,6 +925,6 @@ size_flags_horizontal = 3
 [connection signal="pressed" from="OptionMenu/OptionsList/BottomRow/ExitButton" to="OptionMenu" method="_on_exit_button_pressed"]
 [connection signal="pressed" from="OptionMenu/LanguageMenu/LanguageCloseButton" to="OptionMenu" method="_on_language_close_button_pressed"]
 [connection signal="pressed" from="OptionMenu/LanguageMenu/LanguageList/English/LanguageCheckButton" to="OptionMenu" method="_on_language_check_button_pressed" binds= ["en"]]
-[connection signal="pressed" from="OptionMenu/LanguageMenu/LanguageList/Japanese/LanguageCheckButton" to="OptionMenu" method="_on_language_check_button_pressed" binds= ["jp"]]
-[connection signal="pressed" from="OptionMenu/LanguageMenu/LanguageList/Portuguese/LanguageCheckButton" to="OptionMenu" method="_on_language_check_button_pressed" binds= ["pt-BR"]]
+[connection signal="pressed" from="OptionMenu/LanguageMenu/LanguageList/Japanese/LanguageCheckButton" to="OptionMenu" method="_on_language_check_button_pressed" binds= ["ja"]]
+[connection signal="pressed" from="OptionMenu/LanguageMenu/LanguageList/Portuguese/LanguageCheckButton" to="OptionMenu" method="_on_language_check_button_pressed" binds= ["pt"]]
 [connection signal="pressed" from="OptionMenu/LanguageMenu/LanguageList/Spanish/LanguageCheckButton" to="OptionMenu" method="_on_language_check_button_pressed" binds= ["es"]]

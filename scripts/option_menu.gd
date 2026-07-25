@@ -6,10 +6,12 @@ var selecting_language = false
 var language_buttons
 var check_icon = load("res://texture/icons/menu_icons/check_icon.png")
 var currently_checked
+# Maps locale code to the index of its LanguageCheckButton in language_buttons, so the check
+# icon can be moved between buttons by index instead of searching by locale each time.
 var language_order_dictionary = {
 	"en": 0,
-	"jp": 1,
-	"pt-BR": 2,
+	"ja": 1,
+	"pt": 2,
 	"es": 3
 }
 
@@ -19,9 +21,13 @@ func _ready():
 	GlobalSignals.exit_game.connect(_on_exit_game, ConnectFlags.CONNECT_PERSIST)
 	
 	language_buttons = find_children("LanguageCheckButton")
-	if language_order_dictionary.has(TranslationServer.get_locale()):
-		currently_checked = language_order_dictionary.get(TranslationServer.get_locale())
+	# TranslationServer.get_locale() returns the OS locale (e.g. "ja_JP", "pt_BR", "en_US"),
+	# so pull out the ISO language prefix before looking up the button index.
+	var iso_language = TranslationServer.get_locale().split("_")[0]
+	if language_order_dictionary.has(iso_language):
+		currently_checked = language_order_dictionary.get(iso_language)
 	else:
+		# Locale not in our supported list (e.g. unrecognized system locale): default to English.
 		currently_checked = 0
 	language_buttons[currently_checked].icon = check_icon
 
@@ -44,6 +50,7 @@ func _on_language_close_button_pressed() -> void:
 	%LanguageMenu.hide()
 	
 func _on_swap_rule_button_pressed() -> void:
+	# frame 0/1 select the button's unchecked/checked sprite in its AnimatedTexture/SpriteFrames.
 	if Settings.swap_rule:
 		Settings.swap_rule = false
 		GlobalSignals.swap_rule_toggled.emit()
@@ -67,11 +74,14 @@ func _on_language_check_button_pressed(language_string) -> void:
 	GlobalSignals.change_language.emit(language_string)
 	var pressed_button = language_order_dictionary.get(language_string)
 	if not pressed_button == currently_checked:
+		# Moves the check icon off the previously selected language onto the new one.
 		language_buttons[currently_checked].icon = null
 		language_buttons[pressed_button].icon = check_icon
 		currently_checked = pressed_button
 
 func _on_start_pre_game() -> void:
+	# Player setup (colors/ready-up) is underway: reveal the Exit row, but Save stays hidden
+	# until _on_start_game confirms the game has actually begun.
 	%BottomRow.show()
 
 func _on_save_button_pressed() -> void:

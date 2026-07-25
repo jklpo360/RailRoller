@@ -1,9 +1,14 @@
 extends Game
 
+# Fixed 2-player variant of Game: hardcodes NUM_PLAYERS and default colors/names, and routes
+# each player's input action to Game.choose_destination(). See three/four/five/six_player.gd
+# for the identical pattern scaled to more players.
 func _ready():
 	NUM_PLAYERS = 2
 	initialize_arrays()
 	if SaveLoad.loading:
+		# Resuming from a save: readied still needs seeding before load_game() overwrites
+		# the rest of the player state from SaveLoad.save_contents.
 		readied = {
 			1 : false,
 			2 : false
@@ -11,6 +16,7 @@ func _ready():
 		load_game()
 		SaveLoad.loading = false
 	else:
+		# Fresh game: seed default per-player colors/names/ready-state.
 		colors = {
 			1 : "blue",
 			2 : "green"
@@ -26,6 +32,8 @@ func _ready():
 
 func _input(event):
 	if in_game:
+		# Each player has their own rebindable "PlayerN" input action; choose_destination
+		# takes a 0-based index while the action names are 1-based.
 		if event.is_pressed() and event.is_action("Player1") and not_waiting:
 			choose_destination(0)
 		if event.is_pressed() and event.is_action("Player2") and not_waiting:

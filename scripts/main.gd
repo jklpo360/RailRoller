@@ -8,6 +8,7 @@ func _ready():
 	GlobalSignals.exit_game.connect(_on_exit_game, CONNECT_PERSIST)
 	GlobalSignals.load_game.connect(_on_load_game, CONNECT_PERSIST)
 
+# response is the player count (2-6) chosen in StartMenu, or 0 if the menu was closed/canceled.
 func _on_player_number_menu_response(response) -> void:
 	if response == 0:
 		in_menu = false
@@ -17,6 +18,8 @@ func _on_player_number_menu_response(response) -> void:
 	else:
 		GlobalSignals.start_pre_game.emit()
 		if response == 2:
+			# The new player scene is appended as the last child, so OptionMenu (and its
+			# pause overlay) must be moved after it to stay drawn/processed on top.
 			add_child(load("res://scenes/two_player.tscn").instantiate())
 			in_menu = false
 			in_game = true
@@ -106,7 +109,10 @@ func _on_quit_button_pressed() -> void:
 	get_tree().quit()
 
 func _on_load_game() -> void:
+	# Player count isn't stored explicitly; it's inferred from how many names were saved.
 	var num_players = SaveLoad.save_contents.get("names").keys().size()
+	# Rebuild each player's key bindings from their serialized InputEvent strings before the
+	# player scene is instantiated, since that scene's _ready() reads from readied InputMap.
 	for i in range(num_players):
 		var primary_events = SaveLoad.save_contents.get("primary_events")
 		var secondary_events = SaveLoad.save_contents.get("secondary_events")
@@ -116,6 +122,8 @@ func _on_load_game() -> void:
 		InputMap.action_add_event(action, InputSerializer.string_to_input_event(primary_events[i]))
 		if secondary_events[i] != null:
 			InputMap.action_add_event(action, InputSerializer.string_to_input_event(secondary_events[i]))
+	# SaveLoad.loading = true tells the NUM_player.gd scene's _ready() to call load_game()
+	# and populate its state from SaveLoad.save_contents instead of starting a fresh game.
 	match num_players:
 		2:
 			SaveLoad.loading = true

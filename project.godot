@@ -19,7 +19,10 @@ config/version="0.1.0"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.6", "Forward Plus")
 run/max_fps=10
-config/icon="res://icon.svg"
+boot_splash/show_image=false
+boot_splash/image="uid://dql053m3c1ocq"
+config/icon="uid://dwd167riks2uv"
+config/windows_native_icon="res://texture/icons/icon.ico"
 
 [autoload]
 
@@ -87,3 +90,8 @@ locale/translations=PackedStringArray("res://translations/translation_sheet.pt_B
 common/physics_ticks_per_second=10
 2d/physics_engine="Dummy"
 3d/physics_engine="Dummy"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

@@ -1,35 +1,35 @@
-key,en,pt-BR,jp,es
+key,en,es,ja,pt
 TITLE_TEXT,Rail Roller,Rail Roller,レールローラー,Rail Roller
-START_TEXT, Start , Início , 開始 , Inicio 
-LOAD_TEXT, Load , Carregar, ロード , Cargar
-LOAD_MENU,Load game,Carregar jogo,ロード,Cargar Juego
-NO_SAVE_FILE,No save detected,Sem arquivo,セーブ不存在,No hay archivo
-OPTIONS_TEXT, Options , Opções , オプション , Opciones 
-OPTIONS_MENU,Options,Opções,オプション,Opciones
-SELECT_LANGUAGE_TEXT, Select Language, Selectionar Idioma, 言語選択, Seleccionar Idioma
-SWAP_RULE_TEXT, Swap Rule, Regra de troca, 出発地チェンジ, Regla de Combiar
-SHOW_REGION_TEXT, Always Show Regions, Sempre Mostrar Regiões, 地域を見せる, Siempre Mostrar Regiones
+START_TEXT, Start , Inicio , 開始 , Início 
+LOAD_TEXT, Load , Cargar, ロード , Carregar
+LOAD_MENU,Load game,Cargar Juego,ロード,Carregar jogo
+NO_SAVE_FILE,No save detected,No hay archivo,セーブ不存在,Sem arquivo
+OPTIONS_TEXT, Options , Opciones , オプション , Opções 
+OPTIONS_MENU,Options,Opciones,オプション,Opções
+SELECT_LANGUAGE_TEXT, Select Language, Seleccionar Idioma, 言語選択, Selectionar Idioma
+SWAP_RULE_TEXT, Swap Rule, Regla de Combiar, 出発地チェンジ, Regra de troca
+SHOW_REGION_TEXT, Always Show Regions, Siempre Mostrar Regiones, 地域を見せる, Sempre Mostrar Regiões
 LANGUAGE_MENU_TEXT,Language,Idioma,言語,Idioma
-SAVE_GAME,Save,Salvar,保存,Guardar
-EXIT_APPLICATION,Quit,Sair,終了,Salir
-QUIT_TEXT, Quit , Sair , 終了 , Salir 
-HOME_CITY_TEXT,Home City,Cidade natal,出身地,Ciudad natal
+SAVE_GAME,Save,Guardar,保存,Salvar
+EXIT_APPLICATION,Quit,Salir,終了,Sair
+QUIT_TEXT, Quit , Salir , 終了 , Sair 
+HOME_CITY_TEXT,Home City,Ciudad natal,出身地,Cidade natal
 PREVIOUS_DESTINATION_TEXT,Previous Destination,Destino anterior,出発地,Destino anterior
 CURRENT_DESTINATION_TEXT,Current Destination,Próximo destino,目的地,Próximo destino
 REWARD_TEXT,Reward,Recompensa,報酬 ,Recompensa
-SWAP_HOME,Swap,Trocar,出身地,Cambiar
-HOW_MANY_PLAYERS_TEXT,How many players?,Quantos jogadores?,何人？,Cuantos jugadores?
-CHOOSE_REGION_TEXT,Choose a region,Escolha uma regiao,地域を選べなさい,Elige una región
-ENTER_NAME_TEXT,Enter player name,Nome do jogador,プレイヤー名,Nombre del jugador
-CHOOSE_COLOR, Player color, Escolha uma Cor,色, Elige un color
+SWAP_HOME,Swap,Cambiar,出身地,Trocar
+HOW_MANY_PLAYERS_TEXT,How many players?,Cuantos jugadores?,何人？,Quantos jogadores?
+CHOOSE_REGION_TEXT,Choose a region,Elige una región,地域を選べなさい,Escolha uma regiao
+ENTER_NAME_TEXT,Enter player name,Nombre del jugador,プレイヤー名,Nome do jogador
+CHOOSE_COLOR, Player color, Elige un color,色, Escolha uma Cor
 DESTINATION_KEY,Keybinds ,Controles,           操作キー,Controles
-PRIMARY,Primary ,Primário,第一,Primario
-SECONDARY,Secondary ,Secudário,第二,Secundario
-PLAYER_1,Player 1,Jogador 1,P1,Jugador 1
-PLAYER_2,Player 2,Jogador 2,P2,Jugador 2
-PLAYER_3,Player 3,Jogador 3,P3,Jugador 3
-PLAYER_4,Player 4,Jogador 4,P4,Jugador 4
-PLAYER_5,Player 5,Jogador 5,P5,Jugador 5
-PLAYER_6,Player 6,Jogador 6,P6,Jugador 6
-READY,Ready,Pronto,準備,Listo
-CHANGE_PLAYER_INFO,Change player info,Voltar,戻る,Volver
+PRIMARY,Primary ,Primario,第一,Primário
+SECONDARY,Secondary ,Secundario,第二,Secudário
+PLAYER_1,Player 1,Jugador 1,P1,Jogador 1
+PLAYER_2,Player 2,Jugador 2,P2,Jogador 2
+PLAYER_3,Player 3,Jugador 3,P3,Jogador 3
+PLAYER_4,Player 4,Jugador 4,P4,Jogador 4
+PLAYER_5,Player 5,Jugador 5,P5,Jogador 5
+PLAYER_6,Player 6,Jugador 6,P6,Jogador 6
+READY,Ready,Listo,準備,Pronto
+CHANGE_PLAYER_INFO,Change player info,Volver,戻る,Voltar

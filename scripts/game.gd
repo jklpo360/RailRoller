@@ -1,3 +1,6 @@
+# Base class for the core game session logic (dice-based home city / destination assignment,
+# region picking, payoff scoring, save/load). NUM_PLAYERS-specific scenes (two_player.gd
+# through six_player.gd) extend this, set NUM_PLAYERS, and route per-player input into it.
 class_name Game extends Node2D
 
 @export var red_texture: CompressedTexture2D
@@ -16,18 +19,20 @@ var in_game = false
 var paused = false
 var destinated = false
 
-var colors = {}
-var names = {}
+var colors = {} # player number (1-based) -> color name string
+var names = {} # player number (1-based) -> display name string
 var player_name_text_fields = []
 var primary_keybinding_buttons = []
 var secondary_keybinding_buttons = []
-var readied = {}
-var home_cities = []
-var home_city_regions = []
-var old_regions = []
-var destinations = []
-var player_regions = []
+var readied = {} # player number (1-based) -> bool, has this player pressed Ready
+var home_cities = [] # indexed by (player - 1); each player's current home city name
+var home_city_regions = [] # indexed by (player - 1); region code of home_cities[i]
+var old_regions = [] # indexed by (player - 1); region code of the previous destination
+var destinations = [] # indexed by (player - 1); each player's current destination city name
+var player_regions = [] # indexed by (player - 1); region code of destinations[i]
 
+# Node references resolved via find_children() in initialize_arrays(); index i corresponds to
+# player (i+1) in every array below, matching the scene's naming convention (e.g. "Player1...").
 var backgrounds
 var hiding_backgrounds
 var button_maskers
@@ -55,6 +60,8 @@ signal response
 
 var payoff_chart
 
+# Maps a dice roll to a region code. Roll is [black_die (0 or 1), sum_of_two_white_dice (2-12)];
+# the black die selects between two independent region tables (rolls keyed with 1 vs. with 0).
 var regions = {
   [1,2]: "P",
   [1,3]: "SE",
@@ -81,6 +88,8 @@ var regions = {
   [0,12]: "NW"
 }
 
+# Once `regions` picks a region, a second dice roll (same [black_die, dice_sum] shape) looks
+# up the specific city within that region here.
 var cities = {
 
   "NE" : {
@@ -266,6 +275,7 @@ var cities = {
   }
 }
 
+# Display names for region codes, used wherever a region needs to be shown to the player.
 var region_names = {
   "NE": "NORTHEAST",
   "SE": "SOUTHEAST",
@@ -276,6 +286,9 @@ var region_names = {
   "SW": "SOUTHWEST"
 }
 
+# Flips a payoff matrix across its diagonal. Used because the payoff for traveling
+# region A -> region B is the mirror image of B -> A, so only one direction of each region
+# pair needs to be hand-authored in `values` below; the other is derived by transposing it.
 func make_transpose(matrix):
 	var output = []
 	var grid_width = len(matrix)
@@ -289,8 +302,16 @@ func make_transpose(matrix):
 			output[i][j] = matrix[j][i]
 	return output
 
+# All 49 ordered region-pair codes (originRegion + destinationRegion, 7 regions x 7 regions),
+# in the same order as `values` below and the index grid in the comment further down. Used to
+# build payoff_chart (region-pair code -> payoff matrix) in initialize_arrays().
 var keys = ["NENE", "NESE", "NENC", "NESC", "NEP", "NENW", "NESW", "SENE", "SESE", "SENC", "SESC", "SEP", "SENW", "SESW", "NCNE", "NCSE", "NCNC", "NCSC", "NCP", "NCNW", "NCSW", "SCNE", "SCSE", "SCNC", "SCSC", "SCP", "SCNW", "SCSW", "PNE", "PSE", "PNC", "PSC", "PP", "PNW", "PSW", "NWNE", "NWSE", "NWNC", "NWSC", "NWP", "NWNW", "NWSW", "SWNE", "SWSE", "SWNC", "SWSC", "SWP", "SWNW", "SWSW"]
 
+# Parallel array to `keys`: values[i] is the payoff matrix for region pair keys[i], indexed
+# [origin_city_alphabetical_index][destination_city_alphabetical_index] (see
+# alphabetical_cities and print_reward()). Entries left as [[[]]] placeholders are the "mirror"
+# direction of a pair whose matrix was hand-authored elsewhere; initialize_arrays() fills each
+# one in via make_transpose() of its counterpart (e.g. values[1] = transpose(values[7])).
 var values = [
   [
 	[   0,  3.5,    2,    3,  1.5,  2.5,  5.5,    3,  3.5],
@@ -639,6 +660,8 @@ var values = [
   ]
 ]
 
+# Each region's cities sorted alphabetically; a city's position in this list is its row/column
+# index into that region's payoff matrices in `values` (see print_reward()).
 var alphabetical_cities = {
   "NE": ["ALBANY", "BALTIMORE", "BOSTON", "BUFFALO", "NEW YORK", "PHILADELPHIA", "PITTSBURGH", "PORTLAND", "WASHINGTON"],
   "SE": ["ATLANTA", "CHARLESTON", "CHARLOTTE", "CHATTANOOGA", "JACKSONVILLE", "KNOXVILLE", "MIAMI", "MOBILE", "NORFOLK", "RICHMOND", "TAMPA"],
@@ -649,7 +672,11 @@ var alphabetical_cities = {
   "SW": ["EL PASO", "LAS VEGAS", "LOS ANGELES", "OAKLAND", "PHOENIX", "RENO", "SACRAMENTO", "SAN DIEGO", "SAN FRANCISCO", "TUCUMCARI"]
 }
 
-#   
+# Index layout of `keys`/`values` above, as a 7x7 grid of region pairs (rows = origin region,
+# columns = destination region, in the fixed order NE, SE, NC, SC, P, NW, SW). The diagonal
+# (0, 8, 16, 24, 32, 40, 48) is same-region travel; cells below the diagonal are the transpose
+# of their mirror above it (see make_transpose() calls in initialize_arrays()).
+#
 #    0  1  2  3  4  5  6
 #    7  8  9 10 11 12 13
 #   14 15 16 17 18 19 20
@@ -657,9 +684,11 @@ var alphabetical_cities = {
 #   28 29 30 31 32 33 34
 #   35 36 37 38 39 40 41
 #   42 43 44 45 46 47 48
-#   
+#
 
-# Called when the node enters the scene tree for the first time.
+# Not a lifecycle callback despite the name/placement: called explicitly from each
+# NUM_player.gd's _ready() (not overridden here) to wire up signals, resolve all the
+# per-player node references via find_children(), and build the derived payoff_chart.
 func initialize_arrays():
 	GlobalSignals.save_game.connect(_on_save_game, CONNECT_PERSIST)
 	GlobalSignals.exit_game.connect(_on_exit_game, CONNECT_PERSIST)
@@ -699,6 +728,8 @@ func initialize_arrays():
 	destination_text_regions = find_children("*DestinationRegion")
 	reward_text_boxes = find_children("*RewardText")
 	
+	# Sets font sizes in code (rather than in the scene file) for each player's info labels,
+	# and localizes each player name label now that player_name_text_fields is resolved.
 	for i in range(NUM_PLAYERS):
 		home_cities_text_boxes[i].label_settings.font_size = 30
 		home_cities_text_regions[i].label_settings.font_size = 10
@@ -709,6 +740,8 @@ func initialize_arrays():
 		reward_text_boxes[i].label_settings.font_size = 30
 		player_name_text_fields[i].text = TranslationServer.translate(player_name_text_fields[i].text)
 	
+	# Fill in every placeholder ([[[]]]) matrix as the transpose of its already-authored
+	# mirror pair (see the `values` and index-grid comments above).
 	values[1] = make_transpose(values[7])
 	values[2] = make_transpose(values[14])
 	values[3] = make_transpose(values[21])
@@ -739,7 +772,9 @@ func initialize_arrays():
 	payoff_chart = {}
 	for i in range(len(keys)):
 		payoff_chart[keys[i]] = values[i]
-	
+
+	# Pre-size the per-player state arrays with placeholders so assign_home_city()/
+	# choose_destination() below can write into them by 0-based index.
 	for i in range(NUM_PLAYERS):
 		home_cities.append(0)
 		destinations.append(0)
@@ -747,7 +782,7 @@ func initialize_arrays():
 		old_regions.append(0)
 		player_regions.append(0)
 		returned_regions.append("NAR")
-	
+
 func setup_game():
 	GlobalSignals.start_game.emit()
 	for i in range(NUM_PLAYERS):
@@ -757,6 +792,9 @@ func setup_game():
 		primary_key_buttons[i].icon = primary_keybinding_buttons[i].icon
 		secondary_key_buttons[i].text = secondary_keybinding_buttons[i].text
 		secondary_key_buttons[i].icon = secondary_keybinding_buttons[i].icon
+	# Sequential, not simultaneous: each choose_destination() await suspends until that
+	# player's region choice comes back (see RegionMenu/GlobalSignals.return_region), so
+	# players who need to pick a region are prompted one at a time, in player order.
 	var i = 0
 	while i < NUM_PLAYERS:
 		assign_home_city(i)
@@ -767,6 +805,9 @@ func setup_game():
 		show_swap_buttons()
 	in_game = true
 
+# NOTE: unlike change_color/toggle_ready/swap_home_city below, `player` here is a 0-based
+# array index (not the 1-based player number) — it indexes directly into home_cities,
+# destinations, etc. Callers pass i, not i+1.
 func assign_home_city(player):
 	var dice11 = rng.randi_range(1,6)
 	var dice21 = rng.randi_range(1,6)
@@ -797,6 +838,7 @@ func assign_home_city(player):
 			old_destination_text_regions[player].text = ""
 
 
+# `player` is a 0-based index here too (see the NOTE on assign_home_city above).
 func choose_destination(player):
 	hide_swap_buttons()
 	destinated = true
@@ -823,7 +865,11 @@ func choose_destination(player):
 	roll2.append(blackdice2)
 	roll2.append((dice12 + dice22))
 	var random_region = regions[roll1]
-	# Choosing a region
+	# If the dice send the player back to the region they're already in, they instead get to
+	# freely pick any region via RegionMenu (rolling your own region would be a wasted turn).
+	# not_waiting gates _input() in the NUM_player.gd scenes so other players' destination
+	# input doesn't fire while this one is mid-choice; `response` is emitted by
+	# _region_response() once RegionMenu reports back the chosen region.
 	if random_region == player_regions[player]:
 		not_waiting = false
 		GlobalSignals.request_region.emit(player)
@@ -853,20 +899,28 @@ func print_reward(origin, destination, origin_region, destination_region):
 	var table = payoff_chart[table_key]
 	return table[origin_number][destination_number]
 
+# `player` is the 0-based index passed through from choose_destination()'s request_region
+# emit; RegionMenu just relays it back unchanged along with the chosen region code.
 func _region_response(region, player):
 	returned_regions[player] = region
 	response.emit()
 
+# Unlike assign_home_city/choose_destination above, `player` from here down is the 1-based
+# player number (matching `colors`/`names`/`readied` keys); index into arrays is player - 1.
+# Colors are exclusive: if another player already has `color`, this steals it from them
+# (clearing their background) before assigning it to `player`.
 func change_color(player, color):
 	if colors.values().has(color):
 		var index = colors.values().find(color)
 		backgrounds[index].texture = load("res://texture/transparent_mask.png")
 		colors.set(index+1, "")
-		
+
 	backgrounds[player-1].texture = color_textures.get(color)
 	colors.set(player, color)
 	return
 
+# Toggles one player's ready state; once every player is readied up, hides all setup UI,
+# reveals the in-game displays, and kicks off setup_game() to start the session.
 func toggle_ready(player):
 	var index = player - 1
 	if readied.get(player):
@@ -896,9 +950,13 @@ func toggle_ready(player):
 			button_maskers[index].show()
 			ready_buttons[index].text = TranslationServer.translate("CHANGE_PLAYER_INFO")
 
+# PORTLAND is the one city name that appears in two different regions (NE and NW), so it's
+# the only city whose region needs to be shown alongside it to disambiguate.
 func is_portland(city: String) -> bool:
 	return city == "PORTLAND"
 
+# Formats a region code as "(NE)" for display; region 0 is the "no region" placeholder used
+# to pre-size arrays in initialize_arrays() and renders as empty string instead.
 func parenthesize(region) -> String:
 	match region:
 		0:
@@ -906,6 +964,9 @@ func parenthesize(region) -> String:
 		_:
 			return str("(", region, ")")
 
+# The "swap rule" (Settings.swap_rule): lets a player trade places, making their current
+# destination their new home city and their old home city the new destination to travel to.
+# `player` is 1-based here, matching change_color/toggle_ready above.
 func swap_home_city(player):
 	var index = player - 1
 	var home_city = home_cities[index]
@@ -944,6 +1005,8 @@ func hide_swap_buttons():
 	for i in range(NUM_PLAYERS):
 		home_swap_buttons[i].hide()
 
+# Serializes each player's InputEvents to strings via "%s" (InputEvent's to_string()); these
+# are parsed back into real InputEvents by InputSerializer.string_to_input_event() on load.
 func _on_save_game() -> void:
 	var primary_events = []
 	for i in range(NUM_PLAYERS):
@@ -953,6 +1016,8 @@ func _on_save_game() -> void:
 		else:
 			# TODO: add a check to make sure that the game cant start when
 			#       a player doesnt have a keybind
+			# Note: as written, this silently aborts the entire save (no file is written)
+			# rather than surfacing anything to the player.
 			return
 	var secondary_events = []
 	for i in range(NUM_PLAYERS):
@@ -972,11 +1037,14 @@ func _on_save_game() -> void:
 	old_destinations, old_regions,
 	destinations, player_regions, rewards)
 
+# Restores a session from SaveLoad.save_contents (already populated by SaveLoad before this
+# scene was instantiated - see main.gd's _on_load_game). Called from _ready() instead of
+# setup_game(), skipping the home-city/destination dice-roll flow entirely.
 func load_game() -> void:
-	#
-	
 	# Load save info
 	names = SaveLoad.save_contents.get("names")
+	# Shadows the outer `colors` dict on purpose: this local only exists to seed change_color()
+	# calls below, since the real Game.colors is repopulated as a side effect of change_color().
 	@warning_ignore("shadowed_variable")
 	var colors = SaveLoad.save_contents.get("colors")
 	home_cities = SaveLoad.save_contents.get("home_cities")
@@ -1012,6 +1080,9 @@ func load_game() -> void:
 			else:
 				destination_text_regions[i].text = ""
 		
+		# Mirrors the *_keybinding_buttons (KeybindButton, setup screen) display onto the
+		# corresponding *_key_buttons (in-game display), since InputMap was already restored
+		# from the save by main.gd before this scene was instantiated.
 		if primary_keybinding_buttons[i].icon == null:
 			primary_key_buttons[i].text = primary_keybinding_buttons[i].text
 			primary_key_buttons[i].icon = null
@@ -1024,12 +1095,14 @@ func load_game() -> void:
 		else:
 			secondary_key_buttons[i].text = ""
 			secondary_key_buttons[i].icon = secondary_keybinding_buttons[i].icon
-		
+
 		setup_interfaces[i].hide()
 		game_displays[i].show()
 	in_game = true
 	hide_swap_buttons()
 
+# Only affects swap buttons if no one has chosen a destination yet this round (`destinated`
+# is set true by choose_destination()); avoids showing/hiding buttons mid-turn.
 func _on_swap_rule_toggled() -> void:
 	if not destinated:
 		if Settings.swap_rule:
@@ -1037,6 +1110,8 @@ func _on_swap_rule_toggled() -> void:
 		else:
 			hide_swap_buttons()
 
+# game_displays[0].visible is used as a proxy for "is a game session actually running", since
+# this signal handler is connected even before setup_game()/load_game() has run.
 func _on_show_regions_toggled() -> void:
 	if game_displays[0].visible:
 		if Settings.show_regions:

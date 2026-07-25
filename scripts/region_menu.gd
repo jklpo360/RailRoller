@@ -17,6 +17,8 @@ func _ready():
 	GlobalSignals.exit_game.connect(_on_exit_game, CONNECT_PERSIST)
 
 func _on_choose_region(player):
+	# Remembers which player this picker session is for, so the region buttons below know
+	# who to attribute the choice to when emitting return_region.
 	show()
 	current_player = player
 
@@ -64,10 +66,12 @@ func _on_south_east_pressed() -> void:
 var minimized = false
 
 func _on_minimize_pressed() -> void:
+	# Raises the FPS cap while minimized/animating so the shrink lerp in _process plays smoothly.
 	Engine.max_fps = 30
 	minimized = true
 
 func _input(event):
+	# Any input while minimized restores the menu (animates back via _process).
 	if event.is_pressed() and minimized:
 		minimized = false
 
@@ -78,6 +82,8 @@ var starting_offset = Vector2(0, 0)
 var ending_offset = Vector2(800, -400)
 var animation_speed = 4
 
+# Drives the minimize/restore animation by lerping scale and position toward the corner using
+# `alpha` as the 0-1 progress value; runs every frame only while a transition is in progress.
 func _process(delta: float) -> void:
 	if minimized:
 		if alpha < 1:
@@ -91,10 +97,12 @@ func _process(delta: float) -> void:
 			alpha -= delta * animation_speed
 			if alpha <= 0:
 				alpha = 0
+				# Animation finished restoring: drop the FPS cap back down since this menu
+				# is idle (fully visible, static) most of the time.
 				Engine.max_fps = 10
 			scale = lerp(starting_scale, ending_scale, alpha)
 			position = lerp(starting_offset, ending_offset, alpha)
-		
+
 
 func _on_exit_game() -> void:
 	hide()
