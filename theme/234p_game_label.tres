@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://bxtsv2m3ys8ic"]
+
+[ext_resource type="FontFile" uid="uid://d2k58oc2fuhno" path="res://fonts/NotoSansJP-SemiBold.ttf" id="1_7quho"]
+
+[resource]
+font = ExtResource("1_7quho")
+font_size = 50
+shadow_size = 10
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(0, 0)

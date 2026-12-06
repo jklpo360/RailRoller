@@ -8,6 +8,7 @@
 [ext_resource type="Theme" uid="uid://b48pku5j8f87a" path="res://theme/title.tres" id="3_85g3d"]
 [ext_resource type="LabelSettings" uid="uid://bx1wvf64otkeh" path="res://theme/title_label.tres" id="4_jbj1t"]
 [ext_resource type="Theme" uid="uid://c0qhemh8e0xdb" path="res://theme/default.tres" id="4_tefeu"]
+[ext_resource type="FontFile" uid="uid://d2k58oc2fuhno" path="res://fonts/NotoSansJP-SemiBold.ttf" id="6_yc10j"]
 [ext_resource type="LabelSettings" uid="uid://c1apuwxryyjli" path="res://theme/menu_label.tres" id="8_muem4"]
 [ext_resource type="Script" uid="uid://bmrexwxvkjosb" path="res://scripts/load_menu.gd" id="9_a8y0u"]
 [ext_resource type="Texture2D" uid="uid://boeeiw7q3gnyp" path="res://texture/backgrounds/background_texture.png" id="9_choun"]
@@ -66,11 +67,13 @@ focus_previous = NodePath("OptionsButton")
 theme = SubResource("Theme_tipki")
 theme_override_constants/separation = 50
 alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="TitleText" type="Label" parent="MainMenuBackground/MainMenu" unique_id=447332738]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_stretch_ratio = 0.63
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "TITLE_TEXT"
 label_settings = ExtResource("4_jbj1t")
 horizontal_alignment = 1
@@ -91,6 +94,7 @@ focus_neighbor_bottom = NodePath("../LoadButton")
 focus_next = NodePath("../LoadButton")
 focus_previous = NodePath("../OptionsButton")
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "START_TEXT"
 
 [node name="LoadButton" type="Button" parent="MainMenuBackground/MainMenu" unique_id=1825688007]
@@ -102,6 +106,7 @@ focus_neighbor_bottom = NodePath("../OptionsButton")
 focus_next = NodePath("../OptionsButton")
 focus_previous = NodePath("../StartButton")
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "LOAD_TEXT"
 
 [node name="OptionsButton" type="Button" parent="MainMenuBackground/MainMenu" unique_id=1169441368]
@@ -113,6 +118,7 @@ focus_neighbor_bottom = NodePath("../StartButton")
 focus_next = NodePath("../StartButton")
 focus_previous = NodePath("../LoadButton")
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "OPTIONS_TEXT"
 
 [node name="QuitButton" type="Button" parent="MainMenuBackground/MainMenu" unique_id=598131715]
@@ -124,6 +130,7 @@ focus_neighbor_bottom = NodePath("../StartButton")
 focus_next = NodePath("../StartButton")
 focus_previous = NodePath("../LoadButton")
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "QUIT_TEXT"
 
 [node name="MainButtonMasker" type="BoxContainer" parent="." unique_id=101613184]
@@ -170,6 +177,7 @@ focus_neighbor_bottom = NodePath("../x")
 focus_next = NodePath("../3")
 focus_previous = NodePath("../6")
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "2"
 
 [node name="3" type="Button" parent="PlayerNumberMenu/NumPlayersCanvas" unique_id=898954573]
@@ -184,6 +192,7 @@ focus_neighbor_bottom = NodePath("../x")
 focus_next = NodePath("../4")
 focus_previous = NodePath("../2")
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "3
 "
 
@@ -199,6 +208,7 @@ focus_neighbor_bottom = NodePath("../x")
 focus_next = NodePath("../5")
 focus_previous = NodePath("../3")
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "4"
 
 [node name="5" type="Button" parent="PlayerNumberMenu/NumPlayersCanvas" unique_id=157103713]
@@ -213,6 +223,7 @@ focus_neighbor_bottom = NodePath("../x")
 focus_next = NodePath("../4")
 focus_previous = NodePath("../6")
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "5"
 
 [node name="6" type="Button" parent="PlayerNumberMenu/NumPlayersCanvas" unique_id=1767215231]
@@ -227,6 +238,7 @@ focus_neighbor_bottom = NodePath("../x")
 focus_next = NodePath("../x")
 focus_previous = NodePath("../5")
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "6"
 
 [node name="x" type="Button" parent="PlayerNumberMenu/NumPlayersCanvas" unique_id=1681117699]
@@ -241,6 +253,7 @@ focus_neighbor_bottom = NodePath("../4")
 focus_next = NodePath("../2")
 focus_previous = NodePath("../6")
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "X"
 
 [node name="TopText" type="Label" parent="PlayerNumberMenu/NumPlayersCanvas" unique_id=587813911]
@@ -249,6 +262,7 @@ offset_top = -320.5
 offset_right = 480.0
 offset_bottom = -251.5
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "HOW_MANY_PLAYERS_TEXT"
 label_settings = ExtResource("8_muem4")
 horizontal_alignment = 1
@@ -282,6 +296,7 @@ offset_bottom = -247.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_85g3d")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "CHOOSE_REGION_TEXT"
 label_settings = ExtResource("8_muem4")
 horizontal_alignment = 1
@@ -303,6 +318,7 @@ focus_neighbor_bottom = NodePath("../SouthWest")
 focus_next = NodePath("../Plains")
 focus_previous = NodePath("../SouthEast")
 theme = ExtResource("12_0ld40")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "North West"
 
 [node name="Plains" type="Button" parent="RegionMenu/Buttons" unique_id=334680566]
@@ -317,6 +333,7 @@ focus_neighbor_bottom = NodePath("../SouthCentral")
 focus_next = NodePath("../NorthCentral")
 focus_previous = NodePath("../NorthWest")
 theme = ExtResource("12_0ld40")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "Plains"
 
 [node name="NorthCentral" type="Button" parent="RegionMenu/Buttons" unique_id=1926568153]
@@ -331,6 +348,7 @@ focus_neighbor_bottom = NodePath("../SouthEast")
 focus_next = NodePath("../NorthEast")
 focus_previous = NodePath("../Plains")
 theme = ExtResource("12_0ld40")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "North Central"
 
 [node name="NorthEast" type="Button" parent="RegionMenu/Buttons" unique_id=288404808]
@@ -345,6 +363,7 @@ focus_neighbor_bottom = NodePath("../SouthEast")
 focus_next = NodePath("../SouthWest")
 focus_previous = NodePath("../NorthCentral")
 theme = ExtResource("12_0ld40")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "North East"
 
 [node name="SouthWest" type="Button" parent="RegionMenu/Buttons" unique_id=684326299]
@@ -359,6 +378,7 @@ focus_neighbor_bottom = NodePath("../Minimize")
 focus_next = NodePath("../NorthEast")
 focus_previous = NodePath("../SouthCentral")
 theme = ExtResource("12_0ld40")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "South West"
 
 [node name="SouthCentral" type="Button" parent="RegionMenu/Buttons" unique_id=1933140721]
@@ -373,6 +393,7 @@ focus_neighbor_bottom = NodePath("../Minimize")
 focus_next = NodePath("../SouthEast")
 focus_previous = NodePath("../SouthWest")
 theme = ExtResource("12_0ld40")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "South Central"
 
 [node name="SouthEast" type="Button" parent="RegionMenu/Buttons" unique_id=2132018507]
@@ -387,6 +408,7 @@ focus_neighbor_bottom = NodePath("../Minimize")
 focus_next = NodePath("../Minimize")
 focus_previous = NodePath("../SouthCentral")
 theme = ExtResource("12_0ld40")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "South East"
 
 [node name="Minimize" type="Button" parent="RegionMenu/Buttons" unique_id=1507162801]
@@ -402,6 +424,7 @@ focus_neighbor_bottom = NodePath("../NorthEast")
 focus_next = NodePath("../NorthWest")
 focus_previous = NodePath("../SouthEast")
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "-"
 
 [node name="LoadMenu" type="Node2D" parent="." unique_id=1435537403]
@@ -431,6 +454,7 @@ alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "LOAD_MENU"
 label_settings = ExtResource("8_muem4")
 horizontal_alignment = 1
@@ -442,6 +466,7 @@ offset_left = 178.0
 offset_top = -95.5
 offset_right = 250.0
 offset_bottom = -23.5
+theme_override_fonts/font = ExtResource("6_yc10j")
 icon = ExtResource("10_eb6dy")
 
 [node name="SaveMenu" type="VBoxContainer" parent="LoadMenu" unique_id=1783446462]
@@ -470,6 +495,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 2
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "NO_SAVE_FILE"
 label_settings = ExtResource("8_muem4")
 horizontal_alignment = 1
@@ -479,11 +505,13 @@ vertical_alignment = 1
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+theme_override_fonts/font = ExtResource("6_yc10j")
 icon = ExtResource("12_trceg")
 
 [node name="RefreshButton" type="Button" parent="LoadMenu/SaveMenu/Row1" unique_id=15028088]
 z_index = 3
 layout_mode = 2
+theme_override_fonts/font = ExtResource("6_yc10j")
 icon = ExtResource("10_ya4ey")
 
 [node name="Spacer" type="Control" parent="LoadMenu/SaveMenu/Row1" unique_id=2055044217]
@@ -522,6 +550,7 @@ alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "OPTIONS_MENU"
 label_settings = ExtResource("8_muem4")
 horizontal_alignment = 1
@@ -533,6 +562,7 @@ offset_left = 289.0
 offset_top = -165.0
 offset_right = 361.0
 offset_bottom = -93.0
+theme_override_fonts/font = ExtResource("6_yc10j")
 icon = ExtResource("10_eb6dy")
 
 [node name="OptionsList" type="VBoxContainer" parent="OptionMenu" unique_id=1279274092]
@@ -561,6 +591,7 @@ custom_minimum_size = Vector2(425, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "SELECT_LANGUAGE_TEXT"
 label_settings = ExtResource("8_muem4")
 vertical_alignment = 1
@@ -570,6 +601,7 @@ clip_text = true
 z_index = 3
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("6_yc10j")
 icon = ExtResource("20_jscy8")
 
 [node name="Spacer" type="Control" parent="OptionMenu/OptionsList/SelectLanguage" unique_id=1845924513]
@@ -600,6 +632,7 @@ custom_minimum_size = Vector2(425, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "SWAP_RULE_TEXT"
 label_settings = ExtResource("8_muem4")
 vertical_alignment = 1
@@ -609,6 +642,7 @@ clip_text = true
 z_index = 3
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("6_yc10j")
 
 [node name="SwapRule" type="Sprite2D" parent="OptionMenu/OptionsList/SwapRule/SwapRuleButton" unique_id=1004752495]
 unique_name_in_owner = true
@@ -644,6 +678,7 @@ custom_minimum_size = Vector2(425, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "SHOW_REGION_TEXT"
 label_settings = ExtResource("8_muem4")
 vertical_alignment = 1
@@ -653,6 +688,7 @@ clip_text = true
 z_index = 3
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("6_yc10j")
 
 [node name="ShowRegions" type="Sprite2D" parent="OptionMenu/OptionsList/ShowRegions/ShowRegionsButton" unique_id=1473873366]
 unique_name_in_owner = true
@@ -683,6 +719,7 @@ visible = false
 z_index = 3
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "SAVE_GAME"
 
 [node name="ExitButton" type="Button" parent="OptionMenu/OptionsList/BottomRow" unique_id=39391599]
@@ -690,6 +727,7 @@ unique_name_in_owner = true
 z_index = 3
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "EXIT_APPLICATION"
 
 [node name="OptionUnfocusMask" type="MeshInstance2D" parent="OptionMenu" unique_id=1176872589]
@@ -728,23 +766,22 @@ scale = Vector2(400, 600)
 mesh = SubResource("QuadMesh_jbj1t")
 texture = ExtResource("10_jkv2x")
 
-[node name="TitleText" type="RichTextLabel" parent="OptionMenu/LanguageMenu" unique_id=1505434845]
+[node name="TitleText" type="Label" parent="OptionMenu/LanguageMenu" unique_id=755754699]
 z_index = 6
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -200.0
+offset_left = -289.0
 offset_top = -300.0
-offset_right = 200.0
+offset_right = 289.0
 offset_bottom = -169.0
 grow_horizontal = 2
 grow_vertical = 0
-size_flags_vertical = 4
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "LANGUAGE_MENU_TEXT"
-autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -760,6 +797,7 @@ offset_bottom = -189.0
 grow_vertical = 0
 scale = Vector2(0.75, 0.75)
 size_flags_horizontal = 8
+theme_override_fonts/font = ExtResource("6_yc10j")
 icon = ExtResource("10_eb6dy")
 
 [node name="LanguageList" type="VBoxContainer" parent="OptionMenu/LanguageMenu" unique_id=150367555]
@@ -781,15 +819,13 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="LanguageText" type="RichTextLabel" parent="OptionMenu/LanguageMenu/LanguageList/English" unique_id=1924990601]
+[node name="LanguageText" type="Label" parent="OptionMenu/LanguageMenu/LanguageList/English" unique_id=968515188]
 z_index = 6
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
-size_flags_vertical = 4
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "English"
-fit_content = true
-autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -798,6 +834,7 @@ custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 
 [node name="Spacer3" type="Control" parent="OptionMenu/LanguageMenu/LanguageList/English" unique_id=831440174]
 layout_mode = 2
@@ -811,15 +848,13 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="LanguageText" type="RichTextLabel" parent="OptionMenu/LanguageMenu/LanguageList/Japanese" unique_id=1085319121]
+[node name="LanguageText" type="Label" parent="OptionMenu/LanguageMenu/LanguageList/Japanese" unique_id=1334488817]
 z_index = 6
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
-size_flags_vertical = 4
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "日本語"
-fit_content = true
-autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -828,6 +863,7 @@ custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 
 [node name="Spacer3" type="Control" parent="OptionMenu/LanguageMenu/LanguageList/Japanese" unique_id=1360144716]
 layout_mode = 2
@@ -841,15 +877,13 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="LanguageText" type="RichTextLabel" parent="OptionMenu/LanguageMenu/LanguageList/Portuguese" unique_id=58356228]
+[node name="LanguageText" type="Label" parent="OptionMenu/LanguageMenu/LanguageList/Portuguese" unique_id=628262765]
 z_index = 6
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
-size_flags_vertical = 4
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "Português "
-fit_content = true
-autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -858,6 +892,7 @@ custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 
 [node name="Spacer3" type="Control" parent="OptionMenu/LanguageMenu/LanguageList/Portuguese" unique_id=573174160]
 layout_mode = 2
@@ -871,15 +906,13 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="LanguageText" type="RichTextLabel" parent="OptionMenu/LanguageMenu/LanguageList/Spanish" unique_id=1428880560]
+[node name="LanguageText" type="Label" parent="OptionMenu/LanguageMenu/LanguageList/Spanish" unique_id=703403553]
 z_index = 6
 custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
-size_flags_vertical = 4
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 text = "Español"
-fit_content = true
-autowrap_mode = 0
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -888,6 +921,7 @@ custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
 size_flags_vertical = 4
 theme = ExtResource("4_tefeu")
+theme_override_fonts/font = ExtResource("6_yc10j")
 
 [node name="Spacer3" type="Control" parent="OptionMenu/LanguageMenu/LanguageList/Spanish" unique_id=1907567588]
 layout_mode = 2

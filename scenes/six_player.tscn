@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://d4deow46htltl" path="res://texture/backgrounds/yellow_texture.png" id="5_5hnar"]
 [ext_resource type="Texture2D" uid="uid://bnglmqko43g6g" path="res://texture/backgrounds/white_texture.png" id="6_ttgt6"]
 [ext_resource type="Texture2D" uid="uid://x0b57jsr7m6j" path="res://texture/backgrounds/black_texture.png" id="7_ypfm7"]
-[ext_resource type="LabelSettings" uid="uid://clikw1naxh2nx" path="res://theme/game_label.tres" id="9_5hnar"]
+[ext_resource type="LabelSettings" uid="uid://clikw1naxh2nx" path="res://theme/56p_game_label.tres" id="9_5hnar"]
 [ext_resource type="Theme" uid="uid://c0qhemh8e0xdb" path="res://theme/default.tres" id="10_ttgt6"]
 [ext_resource type="LabelSettings" uid="uid://dcii2cd6iftqw" path="res://theme/text_label.tres" id="11_ypfm7"]
 [ext_resource type="Texture2D" uid="uid://0objvwwi3byj" path="res://texture/backgrounds/transparent_mask.png" id="12_ttgt6"]
@@ -256,8 +256,8 @@ visible = false
 
 [node name="HOME_CITY_TEXT" type="Label" parent="Player1/GameDisplay1" unique_id=1702673661]
 offset_top = 300.0
-offset_right = 227.0
-offset_bottom = 396.0
+offset_right = 260.0
+offset_bottom = 421.0
 text = "HOME_CITY_TEXT"
 label_settings = ExtResource("9_5hnar")
 horizontal_alignment = 1
@@ -320,7 +320,7 @@ button_mask = 0
 
 [node name="Player1HomeCitiesText" type="Label" parent="Player1/GameDisplay1" unique_id=638366948]
 offset_top = 300.0
-offset_right = 227.0
+offset_right = 260.0
 offset_bottom = 534.0
 label_settings = ExtResource("11_ypfm7")
 horizontal_alignment = 1
@@ -328,7 +328,7 @@ vertical_alignment = 1
 
 [node name="Player1HomeCityRegion" type="Label" parent="Player1/GameDisplay1" unique_id=873737520]
 offset_top = 300.0
-offset_right = 227.0
+offset_right = 260.0
 offset_bottom = 615.0
 label_settings = ExtResource("11_ypfm7")
 horizontal_alignment = 1
@@ -557,8 +557,8 @@ visible = false
 
 [node name="HOME_CITY_TEXT" type="Label" parent="Player2/GameDisplay2" unique_id=432629771]
 offset_top = 300.0
-offset_right = 227.0
-offset_bottom = 396.0
+offset_right = 260.0
+offset_bottom = 421.0
 text = "HOME_CITY_TEXT"
 label_settings = ExtResource("9_5hnar")
 horizontal_alignment = 1
@@ -621,7 +621,7 @@ button_mask = 0
 
 [node name="Player2HomeCitiesText" type="Label" parent="Player2/GameDisplay2" unique_id=683776667]
 offset_top = 300.0
-offset_right = 227.0
+offset_right = 260.0
 offset_bottom = 534.0
 label_settings = ExtResource("11_ypfm7")
 horizontal_alignment = 1
@@ -629,7 +629,7 @@ vertical_alignment = 1
 
 [node name="Player2HomeCityRegion" type="Label" parent="Player2/GameDisplay2" unique_id=1383951437]
 offset_top = 300.0
-offset_right = 227.0
+offset_right = 260.0
 offset_bottom = 615.0
 label_settings = ExtResource("11_ypfm7")
 horizontal_alignment = 1
@@ -858,8 +858,8 @@ visible = false
 
 [node name="HOME_CITY_TEXT" type="Label" parent="Player3/GameDisplay3" unique_id=1315443876]
 offset_top = 300.0
-offset_right = 227.0
-offset_bottom = 396.0
+offset_right = 260.0
+offset_bottom = 421.0
 text = "HOME_CITY_TEXT"
 label_settings = ExtResource("9_5hnar")
 horizontal_alignment = 1
@@ -922,7 +922,7 @@ button_mask = 0
 
 [node name="Player3HomeCitiesText" type="Label" parent="Player3/GameDisplay3" unique_id=963029612]
 offset_top = 300.0
-offset_right = 227.0
+offset_right = 260.0
 offset_bottom = 534.0
 label_settings = ExtResource("11_ypfm7")
 horizontal_alignment = 1
@@ -930,7 +930,7 @@ vertical_alignment = 1
 
 [node name="Player3HomeCityRegion" type="Label" parent="Player3/GameDisplay3" unique_id=641603549]
 offset_top = 300.0
-offset_right = 227.0
+offset_right = 260.0
 offset_bottom = 615.0
 label_settings = ExtResource("11_ypfm7")
 horizontal_alignment = 1
@@ -1159,8 +1159,8 @@ visible = false
 
 [node name="HOME_CITY_TEXT" type="Label" parent="Player4/GameDisplay4" unique_id=1045582138]
 offset_top = 300.0
-offset_right = 227.0
-offset_bottom = 396.0
+offset_right = 260.0
+offset_bottom = 421.0
 text = "HOME_CITY_TEXT"
 label_settings = ExtResource("9_5hnar")
 horizontal_alignment = 1
@@ -1223,7 +1223,7 @@ button_mask = 0
 
 [node name="Player4HomeCitiesText" type="Label" parent="Player4/GameDisplay4" unique_id=1163757575]
 offset_top = 300.0
-offset_right = 227.0
+offset_right = 260.0
 offset_bottom = 534.0
 label_settings = ExtResource("11_ypfm7")
 horizontal_alignment = 1
@@ -1231,7 +1231,7 @@ vertical_alignment = 1
 
 [node name="Player4HomeCityRegion" type="Label" parent="Player4/GameDisplay4" unique_id=1778005974]
 offset_top = 300.0
-offset_right = 227.0
+offset_right = 260.0
 offset_bottom = 615.0
 label_settings = ExtResource("11_ypfm7")
 horizontal_alignment = 1
@@ -1460,8 +1460,8 @@ visible = false
 
 [node name="HOME_CITY_TEXT" type="Label" parent="Player5/GameDisplay5" unique_id=694086565]
 offset_top = 300.0
-offset_right = 227.0
-offset_bottom = 396.0
+offset_right = 260.0
+offset_bottom = 421.0
 text = "HOME_CITY_TEXT"
 label_settings = ExtResource("9_5hnar")
 horizontal_alignment = 1
@@ -1524,7 +1524,7 @@ button_mask = 0
 
 [node name="Player5HomeCitiesText" type="Label" parent="Player5/GameDisplay5" unique_id=1966648723]
 offset_top = 300.0
-offset_right = 227.0
+offset_right = 260.0
 offset_bottom = 534.0
 label_settings = ExtResource("11_ypfm7")
 horizontal_alignment = 1
@@ -1532,7 +1532,7 @@ vertical_alignment = 1
 
 [node name="Player5HomeCityRegion" type="Label" parent="Player5/GameDisplay5" unique_id=140500248]
 offset_top = 300.0
-offset_right = 227.0
+offset_right = 260.0
 offset_bottom = 615.0
 label_settings = ExtResource("11_ypfm7")
 horizontal_alignment = 1
@@ -1761,8 +1761,8 @@ visible = false
 
 [node name="HOME_CITY_TEXT" type="Label" parent="Player6/GameDisplay6" unique_id=387512085]
 offset_top = 300.0
-offset_right = 227.0
-offset_bottom = 396.0
+offset_right = 260.0
+offset_bottom = 421.0
 text = "HOME_CITY_TEXT"
 label_settings = ExtResource("9_5hnar")
 horizontal_alignment = 1
@@ -1825,7 +1825,7 @@ button_mask = 0
 
 [node name="Player6HomeCitiesText" type="Label" parent="Player6/GameDisplay6" unique_id=380337725]
 offset_top = 300.0
-offset_right = 227.0
+offset_right = 260.0
 offset_bottom = 534.0
 label_settings = ExtResource("11_ypfm7")
 horizontal_alignment = 1
@@ -1833,7 +1833,7 @@ vertical_alignment = 1
 
 [node name="Player6HomeCityRegion" type="Label" parent="Player6/GameDisplay6" unique_id=1090109764]
 offset_top = 300.0
-offset_right = 227.0
+offset_right = 260.0
 offset_bottom = 615.0
 label_settings = ExtResource("11_ypfm7")
 horizontal_alignment = 1

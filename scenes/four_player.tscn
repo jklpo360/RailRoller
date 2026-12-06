@@ -7,45 +7,28 @@
 [ext_resource type="Texture2D" uid="uid://d4deow46htltl" path="res://texture/backgrounds/yellow_texture.png" id="5_kqp6e"]
 [ext_resource type="Texture2D" uid="uid://bnglmqko43g6g" path="res://texture/backgrounds/white_texture.png" id="6_frjxl"]
 [ext_resource type="Texture2D" uid="uid://x0b57jsr7m6j" path="res://texture/backgrounds/black_texture.png" id="7_2n2g2"]
-[ext_resource type="LabelSettings" uid="uid://clikw1naxh2nx" path="res://theme/game_label.tres" id="8_kqp6e"]
+[ext_resource type="LabelSettings" uid="uid://clikw1naxh2nx" path="res://theme/56p_game_label.tres" id="8_kqp6e"]
 [ext_resource type="Theme" uid="uid://c0qhemh8e0xdb" path="res://theme/default.tres" id="9_frjxl"]
 [ext_resource type="Texture2D" uid="uid://dvs0s20v7vq2p" path="res://texture/backgrounds/start_menu_texture.png" id="10_2n2g2"]
 [ext_resource type="Script" uid="uid://b3g1b84tyasuw" path="res://scripts/keybind_button.gd" id="11_frjxl"]
 [ext_resource type="Texture2D" uid="uid://0objvwwi3byj" path="res://texture/backgrounds/transparent_mask.png" id="11_kqp6e"]
 [ext_resource type="Texture2D" uid="uid://ddimx2e2elo68" path="res://texture/icons/menu_icons/change_icon.png" id="12_2n2g2"]
+[ext_resource type="LabelSettings" uid="uid://bxtsv2m3ys8ic" path="res://theme/234p_game_label.tres" id="12_ho3ph"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_ubilc"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_4j3l3"]
 size = Vector2(220, 160)
 
-[sub_resource type="LabelSettings" id="LabelSettings_kqp6e"]
-font_size = 50
-shadow_size = 10
-shadow_color = Color(0, 0, 0, 1)
-shadow_offset = Vector2(0, 0)
-
 [sub_resource type="LabelSettings" id="LabelSettings_frjxl"]
 font_size = 50
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_ic8rr"]
-font_size = 50
-shadow_size = 10
-shadow_color = Color(0, 0, 0, 1)
-shadow_offset = Vector2(0, 0)
-
 [sub_resource type="LabelSettings" id="LabelSettings_2n2g2"]
 font_size = 50
 outline_size = 10
 outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_ho3ph"]
-font_size = 50
-shadow_size = 10
-shadow_color = Color(0, 0, 0, 1)
-shadow_offset = Vector2(0, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_4j3l3"]
 font_size = 50
@@ -256,29 +239,29 @@ visible = false
 
 [node name="HOME_CITY_TEXT" type="Label" parent="Player1/GameDisplay1" unique_id=1341635994]
 offset_top = 300.0
-offset_right = 292.0
-offset_bottom = 396.0
+offset_right = 320.0
+offset_bottom = 449.0
 text = "HOME_CITY_TEXT"
-label_settings = SubResource("LabelSettings_kqp6e")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
 
 [node name="PREVIOUS_DESTINATION_TEXT" type="Label" parent="Player1/GameDisplay1" unique_id=761855825]
 offset_left = 292.0
-offset_right = 1021.0
+offset_right = 1047.0
 offset_bottom = 180.0
 text = "PREVIOUS_DESTINATION_TEXT"
-label_settings = SubResource("LabelSettings_kqp6e")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CURRENT_DESTINATION_TEXT" type="Label" parent="Player1/GameDisplay1" unique_id=1415805474]
 offset_left = 292.0
-offset_right = 1009.0
+offset_right = 1033.0
 offset_bottom = 540.0
 text = "CURRENT_DESTINATION_TEXT"
-label_settings = SubResource("LabelSettings_kqp6e")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -288,7 +271,7 @@ offset_top = 314.0
 offset_right = 960.0
 offset_bottom = 540.0
 text = "REWARD_TEXT"
-label_settings = SubResource("LabelSettings_kqp6e")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -318,7 +301,7 @@ button_mask = 0
 
 [node name="Player1HomeCitiesText" type="Label" parent="Player1/GameDisplay1" unique_id=573311115]
 offset_top = 300.0
-offset_right = 292.0
+offset_right = 320.0
 offset_bottom = 534.0
 label_settings = SubResource("LabelSettings_frjxl")
 horizontal_alignment = 1
@@ -326,7 +309,7 @@ vertical_alignment = 1
 
 [node name="Player1HomeCityRegion" type="Label" parent="Player1/GameDisplay1" unique_id=282319133]
 offset_top = 300.0
-offset_right = 292.0
+offset_right = 320.0
 offset_bottom = 614.0
 label_settings = SubResource("LabelSettings_frjxl")
 horizontal_alignment = 1
@@ -555,29 +538,29 @@ visible = false
 
 [node name="HOME_CITY_TEXT" type="Label" parent="Player2/GameDisplay2" unique_id=906160915]
 offset_top = 300.0
-offset_right = 292.0
-offset_bottom = 396.0
+offset_right = 320.0
+offset_bottom = 449.0
 text = "HOME_CITY_TEXT"
-label_settings = SubResource("LabelSettings_ic8rr")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
 
 [node name="PREVIOUS_DESTINATION_TEXT" type="Label" parent="Player2/GameDisplay2" unique_id=1470307830]
 offset_left = 292.0
-offset_right = 960.0
+offset_right = 1047.0
 offset_bottom = 180.0
 text = "PREVIOUS_DESTINATION_TEXT"
-label_settings = SubResource("LabelSettings_ic8rr")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CURRENT_DESTINATION_TEXT" type="Label" parent="Player2/GameDisplay2" unique_id=274787867]
 offset_left = 292.0
-offset_right = 960.0
+offset_right = 1033.0
 offset_bottom = 540.0
 text = "CURRENT_DESTINATION_TEXT"
-label_settings = SubResource("LabelSettings_ic8rr")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -587,7 +570,7 @@ offset_top = 314.0
 offset_right = 960.0
 offset_bottom = 540.0
 text = "REWARD_TEXT"
-label_settings = SubResource("LabelSettings_ic8rr")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -617,7 +600,7 @@ button_mask = 0
 
 [node name="Player2HomeCitiesText" type="Label" parent="Player2/GameDisplay2" unique_id=631510106]
 offset_top = 300.0
-offset_right = 292.0
+offset_right = 320.0
 offset_bottom = 534.0
 label_settings = SubResource("LabelSettings_2n2g2")
 horizontal_alignment = 1
@@ -625,7 +608,7 @@ vertical_alignment = 1
 
 [node name="Player2HomeCityRegion" type="Label" parent="Player2/GameDisplay2" unique_id=1841519598]
 offset_top = 300.0
-offset_right = 292.0
+offset_right = 320.0
 offset_bottom = 614.0
 label_settings = SubResource("LabelSettings_2n2g2")
 horizontal_alignment = 1
@@ -852,29 +835,29 @@ visible = false
 
 [node name="HOME_CITY_TEXT" type="Label" parent="Player3/GameDisplay3" unique_id=1549792750]
 offset_top = 300.0
-offset_right = 292.0
-offset_bottom = 396.0
+offset_right = 320.0
+offset_bottom = 449.0
 text = "HOME_CITY_TEXT"
-label_settings = SubResource("LabelSettings_ho3ph")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
 
 [node name="PREVIOUS_DESTINATION_TEXT" type="Label" parent="Player3/GameDisplay3" unique_id=453056219]
 offset_left = 292.0
-offset_right = 960.0
+offset_right = 1047.0
 offset_bottom = 180.0
 text = "PREVIOUS_DESTINATION_TEXT"
-label_settings = SubResource("LabelSettings_ho3ph")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CURRENT_DESTINATION_TEXT" type="Label" parent="Player3/GameDisplay3" unique_id=1058967955]
 offset_left = 292.0
-offset_right = 960.0
+offset_right = 1033.0
 offset_bottom = 540.0
 text = "CURRENT_DESTINATION_TEXT"
-label_settings = SubResource("LabelSettings_ho3ph")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -884,7 +867,7 @@ offset_top = 314.0
 offset_right = 960.0
 offset_bottom = 540.0
 text = "REWARD_TEXT"
-label_settings = SubResource("LabelSettings_ho3ph")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -914,7 +897,7 @@ button_mask = 0
 
 [node name="Player3HomeCitiesText" type="Label" parent="Player3/GameDisplay3" unique_id=1732575963]
 offset_top = 300.0
-offset_right = 292.0
+offset_right = 320.0
 offset_bottom = 534.0
 label_settings = SubResource("LabelSettings_4j3l3")
 horizontal_alignment = 1
@@ -922,7 +905,7 @@ vertical_alignment = 1
 
 [node name="Player3HomeCityRegion" type="Label" parent="Player3/GameDisplay3" unique_id=1274686607]
 offset_top = 300.0
-offset_right = 292.0
+offset_right = 320.0
 offset_bottom = 614.0
 label_settings = SubResource("LabelSettings_4j3l3")
 horizontal_alignment = 1
@@ -1148,29 +1131,29 @@ visible = false
 
 [node name="HOME_CITY_TEXT" type="Label" parent="Player4/GameDisplay4" unique_id=1521620684]
 offset_top = 300.0
-offset_right = 292.0
-offset_bottom = 396.0
+offset_right = 320.0
+offset_bottom = 449.0
 text = "HOME_CITY_TEXT"
-label_settings = SubResource("LabelSettings_ho3ph")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
 
 [node name="PREVIOUS_DESTINATION_TEXT" type="Label" parent="Player4/GameDisplay4" unique_id=1185770002]
 offset_left = 292.0
-offset_right = 960.0
+offset_right = 1047.0
 offset_bottom = 180.0
 text = "PREVIOUS_DESTINATION_TEXT"
-label_settings = SubResource("LabelSettings_ho3ph")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="CURRENT_DESTINATION_TEXT" type="Label" parent="Player4/GameDisplay4" unique_id=948974106]
 offset_left = 292.0
-offset_right = 960.0
+offset_right = 1033.0
 offset_bottom = 540.0
 text = "CURRENT_DESTINATION_TEXT"
-label_settings = SubResource("LabelSettings_ho3ph")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -1180,7 +1163,7 @@ offset_top = 314.0
 offset_right = 960.0
 offset_bottom = 540.0
 text = "REWARD_TEXT"
-label_settings = SubResource("LabelSettings_ho3ph")
+label_settings = ExtResource("12_ho3ph")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -1210,7 +1193,7 @@ button_mask = 0
 
 [node name="Player4HomeCitiesText" type="Label" parent="Player4/GameDisplay4" unique_id=463883528]
 offset_top = 300.0
-offset_right = 292.0
+offset_right = 320.0
 offset_bottom = 534.0
 label_settings = SubResource("LabelSettings_4j3l3")
 horizontal_alignment = 1
@@ -1218,7 +1201,7 @@ vertical_alignment = 1
 
 [node name="Player4HomeCityRegion" type="Label" parent="Player4/GameDisplay4" unique_id=259369470]
 offset_top = 300.0
-offset_right = 292.0
+offset_right = 320.0
 offset_bottom = 614.0
 label_settings = SubResource("LabelSettings_4j3l3")
 horizontal_alignment = 1

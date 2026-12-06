@@ -83,7 +83,7 @@ Options={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://translations/translation_sheet.pt_BR.translation", "res://translations/translation_sheet.en.translation", "res://translations/translation_sheet.es.translation", "res://translations/translation_sheet.jp.translation")
+locale/translations=PackedStringArray("res://translations/translation_sheet.pt.translation", "res://translations/translation_sheet.en.translation", "res://translations/translation_sheet.es.translation", "res://translations/translation_sheet.ja.translation")
 
 [physics]
 

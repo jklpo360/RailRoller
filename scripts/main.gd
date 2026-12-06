@@ -97,6 +97,7 @@ func _on_option_menu_response(response) -> void:
 		%MainButtonMasker.hide()
 
 func _on_change_language(language_code) -> void:
+	print(language_code)
 	TranslationServer.set_locale(language_code)
 
 func _on_exit_game() -> void:

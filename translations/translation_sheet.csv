@@ -1,15 +1,15 @@
 key,en,es,ja,pt
 TITLE_TEXT,Rail Roller,Rail Roller,レールローラー,Rail Roller
 START_TEXT, Start , Inicio , 開始 , Início 
-LOAD_TEXT, Load , Cargar, ロード , Carregar
+LOAD_TEXT, Load , Cargar , ロード , Carregar 
 LOAD_MENU,Load game,Cargar Juego,ロード,Carregar jogo
 NO_SAVE_FILE,No save detected,No hay archivo,セーブ不存在,Sem arquivo
 OPTIONS_TEXT, Options , Opciones , オプション , Opções 
 OPTIONS_MENU,Options,Opciones,オプション,Opções
 SELECT_LANGUAGE_TEXT, Select Language, Seleccionar Idioma, 言語選択, Selectionar Idioma
-SWAP_RULE_TEXT, Swap Rule, Regla de Combiar, 出発地チェンジ, Regra de troca
-SHOW_REGION_TEXT, Always Show Regions, Siempre Mostrar Regiones, 地域を見せる, Sempre Mostrar Regiões
-LANGUAGE_MENU_TEXT,Language,Idioma,言語,Idioma
+SWAP_RULE_TEXT, Swap rule, Regla de cambiar, 出発地チェンジ, Regra de troca
+SHOW_REGION_TEXT, Always show regions, Siempre mostrar regiones, 地域を見せる, Sempre mostrar regiões
+LANGUAGE_MENU_TEXT,Language  ,Idioma,言語,Idioma
 SAVE_GAME,Save,Guardar,保存,Salvar
 EXIT_APPLICATION,Quit,Salir,終了,Sair
 QUIT_TEXT, Quit , Salir , 終了 , Sair 
@@ -21,7 +21,7 @@ SWAP_HOME,Swap,Cambiar,出身地,Trocar
 HOW_MANY_PLAYERS_TEXT,How many players?,Cuantos jugadores?,何人？,Quantos jogadores?
 CHOOSE_REGION_TEXT,Choose a region,Elige una región,地域を選べなさい,Escolha uma regiao
 ENTER_NAME_TEXT,Enter player name,Nombre del jugador,プレイヤー名,Nome do jogador
-CHOOSE_COLOR, Player color, Elige un color,色, Escolha uma Cor
+CHOOSE_COLOR, Player color, Elige un color,色, Escolha uma cor
 DESTINATION_KEY,Keybinds ,Controles,           操作キー,Controles
 PRIMARY,Primary ,Primario,第一,Primário
 SECONDARY,Secondary ,Secundario,第二,Secudário

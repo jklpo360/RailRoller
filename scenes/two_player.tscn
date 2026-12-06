@@ -7,23 +7,19 @@
 [ext_resource type="Texture2D" uid="uid://d4deow46htltl" path="res://texture/backgrounds/yellow_texture.png" id="5_bs0r2"]
 [ext_resource type="Texture2D" uid="uid://bnglmqko43g6g" path="res://texture/backgrounds/white_texture.png" id="6_oyqoo"]
 [ext_resource type="Texture2D" uid="uid://x0b57jsr7m6j" path="res://texture/backgrounds/black_texture.png" id="7_8hybf"]
-[ext_resource type="LabelSettings" uid="uid://clikw1naxh2nx" path="res://theme/game_label.tres" id="8_jt2ts"]
+[ext_resource type="FontFile" uid="uid://d2k58oc2fuhno" path="res://fonts/NotoSansJP-SemiBold.ttf" id="8_h3v82"]
+[ext_resource type="LabelSettings" uid="uid://clikw1naxh2nx" path="res://theme/56p_game_label.tres" id="8_jt2ts"]
 [ext_resource type="Theme" uid="uid://c0qhemh8e0xdb" path="res://theme/default.tres" id="9_yu2pp"]
 [ext_resource type="Texture2D" uid="uid://dvs0s20v7vq2p" path="res://texture/backgrounds/start_menu_texture.png" id="10_vgorf"]
 [ext_resource type="Script" uid="uid://b3g1b84tyasuw" path="res://scripts/keybind_button.gd" id="11_ph15y"]
 [ext_resource type="Texture2D" uid="uid://ddimx2e2elo68" path="res://texture/icons/menu_icons/change_icon.png" id="12_tt2f5"]
+[ext_resource type="LabelSettings" uid="uid://bxtsv2m3ys8ic" path="res://theme/234p_game_label.tres" id="13_1rccx"]
 [ext_resource type="Texture2D" uid="uid://0objvwwi3byj" path="res://texture/backgrounds/transparent_mask.png" id="13_5g7f7"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_hufy1"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_353s7"]
 size = Vector2(220, 160)
-
-[sub_resource type="LabelSettings" id="LabelSettings_8xife"]
-font_size = 50
-shadow_size = 10
-shadow_color = Color(0, 0, 0, 1)
-shadow_offset = Vector2(0, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_o7w5e"]
 font_size = 50
@@ -66,6 +62,7 @@ position = Vector2(-960, -540)
 offset_top = 182.0
 offset_right = 960.0
 offset_bottom = 251.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "ENTER_NAME_TEXT"
 label_settings = ExtResource("8_jt2ts")
 horizontal_alignment = 1
@@ -83,6 +80,7 @@ text = "PLAYER_1"
 offset_top = 671.0
 offset_right = 480.0
 offset_bottom = 740.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "CHOOSE_COLOR"
 label_settings = ExtResource("8_jt2ts")
 horizontal_alignment = 1
@@ -94,6 +92,7 @@ offset_left = 480.0
 offset_top = 671.0
 offset_right = 960.0
 offset_bottom = 740.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "DESTINATION_KEY"
 label_settings = ExtResource("8_jt2ts")
 horizontal_alignment = 1
@@ -111,6 +110,7 @@ offset_top = 797.0
 offset_right = 213.0
 offset_bottom = 855.0
 scale = Vector2(0.862, 0.862)
+theme_override_fonts/font = ExtResource("8_h3v82")
 icon = ExtResource("3_1rccx")
 
 [node name="GreenSelection1" type="Button" parent="Player1/SetupInterface1" unique_id=2036411474]
@@ -119,6 +119,7 @@ offset_top = 797.0
 offset_right = 273.0
 offset_bottom = 855.0
 scale = Vector2(0.862, 0.862)
+theme_override_fonts/font = ExtResource("8_h3v82")
 icon = ExtResource("4_ej3qc")
 
 [node name="WhiteSelection1" type="Button" parent="Player1/SetupInterface1" unique_id=1006934758]
@@ -127,6 +128,7 @@ offset_top = 797.0
 offset_right = 333.0
 offset_bottom = 855.0
 scale = Vector2(0.862, 0.862)
+theme_override_fonts/font = ExtResource("8_h3v82")
 icon = ExtResource("6_oyqoo")
 
 [node name="YellowSelection1" type="Button" parent="Player1/SetupInterface1" unique_id=703901239]
@@ -135,6 +137,7 @@ offset_top = 857.0
 offset_right = 213.0
 offset_bottom = 915.0
 scale = Vector2(0.862, 0.862)
+theme_override_fonts/font = ExtResource("8_h3v82")
 icon = ExtResource("5_bs0r2")
 
 [node name="RedSelection1" type="Button" parent="Player1/SetupInterface1" unique_id=959541389]
@@ -143,6 +146,7 @@ offset_top = 857.0
 offset_right = 273.0
 offset_bottom = 915.0
 scale = Vector2(0.862, 0.862)
+theme_override_fonts/font = ExtResource("8_h3v82")
 icon = ExtResource("2_h3v82")
 
 [node name="BlackSelection1" type="Button" parent="Player1/SetupInterface1" unique_id=699708993]
@@ -151,6 +155,7 @@ offset_top = 857.0
 offset_right = 333.0
 offset_bottom = 915.0
 scale = Vector2(0.862, 0.862)
+theme_override_fonts/font = ExtResource("8_h3v82")
 icon = ExtResource("7_8hybf")
 
 [node name="SecondaryLabel1" type="Label" parent="Player1/SetupInterface1" unique_id=543397295]
@@ -158,6 +163,7 @@ offset_left = 551.0
 offset_top = 851.0
 offset_right = 813.0
 offset_bottom = 945.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "SECONDARY"
 label_settings = ExtResource("8_jt2ts")
 horizontal_alignment = 2
@@ -169,6 +175,7 @@ offset_top = 857.0
 offset_right = 890.0
 offset_bottom = 934.0
 theme = ExtResource("9_yu2pp")
+theme_override_fonts/font = ExtResource("8_h3v82")
 script = ExtResource("11_ph15y")
 action = "Player1"
 action_event_index = 1
@@ -180,6 +187,7 @@ offset_left = 551.0
 offset_top = 752.0
 offset_right = 813.0
 offset_bottom = 847.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "PRIMARY"
 label_settings = ExtResource("8_jt2ts")
 horizontal_alignment = 2
@@ -191,6 +199,7 @@ offset_top = 760.0
 offset_right = 890.0
 offset_bottom = 837.0
 theme = ExtResource("9_yu2pp")
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "1"
 script = ExtResource("11_ph15y")
 action = "Player1"
@@ -219,6 +228,7 @@ offset_bottom = 38.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("9_yu2pp")
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "READY"
 
 [node name="GameDisplay1" type="Node2D" parent="Player1" unique_id=1226295363]
@@ -226,10 +236,11 @@ visible = false
 
 [node name="HOME_CITY_TEXT" type="Label" parent="Player1/GameDisplay1" unique_id=27353360]
 offset_top = 800.0
-offset_right = 292.0
-offset_bottom = 896.0
+offset_right = 320.0
+offset_bottom = 949.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "HOME_CITY_TEXT"
-label_settings = SubResource("LabelSettings_8xife")
+label_settings = ExtResource("13_1rccx")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
@@ -238,8 +249,9 @@ autowrap_mode = 1
 offset_left = 292.0
 offset_right = 1021.0
 offset_bottom = 333.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "PREVIOUS_DESTINATION_TEXT"
-label_settings = SubResource("LabelSettings_8xife")
+label_settings = ExtResource("13_1rccx")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -247,8 +259,9 @@ vertical_alignment = 1
 offset_left = 292.0
 offset_right = 1009.0
 offset_bottom = 773.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "CURRENT_DESTINATION_TEXT"
-label_settings = SubResource("LabelSettings_8xife")
+label_settings = ExtResource("13_1rccx")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -257,14 +270,16 @@ offset_left = 292.0
 offset_top = 314.0
 offset_right = 960.0
 offset_bottom = 937.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "REWARD_TEXT"
-label_settings = SubResource("LabelSettings_8xife")
+label_settings = ExtResource("13_1rccx")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Player1Name" type="Label" parent="Player1/GameDisplay1" unique_id=893989513]
 offset_right = 229.0
 offset_bottom = 102.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "Player1"
 label_settings = ExtResource("8_jt2ts")
 horizontal_alignment = 1
@@ -276,6 +291,7 @@ offset_top = 96.0
 offset_right = 102.0
 offset_bottom = 173.0
 theme = ExtResource("9_yu2pp")
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "1"
 
 [node name="Player1SecondaryKey" type="Button" parent="Player1/GameDisplay1" unique_id=373493887]
@@ -284,20 +300,23 @@ offset_top = 96.0
 offset_right = 204.0
 offset_bottom = 173.0
 theme = ExtResource("9_yu2pp")
+theme_override_fonts/font = ExtResource("8_h3v82")
 button_mask = 0
 
 [node name="Player1HomeCitiesText" type="Label" parent="Player1/GameDisplay1" unique_id=1314496397]
 offset_top = 800.0
-offset_right = 292.0
+offset_right = 320.0
 offset_bottom = 1034.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 label_settings = SubResource("LabelSettings_o7w5e")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Player1HomeCityRegion" type="Label" parent="Player1/GameDisplay1" unique_id=1847750103]
 offset_top = 800.0
-offset_right = 292.0
+offset_right = 320.0
 offset_bottom = 1114.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 label_settings = SubResource("LabelSettings_o7w5e")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -306,6 +325,7 @@ vertical_alignment = 1
 offset_left = 292.0
 offset_right = 960.0
 offset_bottom = 538.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 label_settings = SubResource("LabelSettings_o7w5e")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -314,6 +334,7 @@ vertical_alignment = 1
 offset_left = 292.0
 offset_right = 417.0
 offset_bottom = 538.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 label_settings = SubResource("LabelSettings_o7w5e")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -323,6 +344,7 @@ offset_left = 292.0
 offset_top = 157.0
 offset_right = 960.0
 offset_bottom = 866.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 label_settings = SubResource("LabelSettings_o7w5e")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -332,6 +354,7 @@ offset_left = 292.0
 offset_top = 157.0
 offset_right = 417.0
 offset_bottom = 866.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 label_settings = SubResource("LabelSettings_o7w5e")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -341,6 +364,7 @@ offset_left = 292.0
 offset_top = 428.0
 offset_right = 960.0
 offset_bottom = 1048.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 label_settings = SubResource("LabelSettings_o7w5e")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -352,6 +376,7 @@ offset_top = 586.5
 offset_right = 161.0
 offset_bottom = 663.5
 theme = ExtResource("9_yu2pp")
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "SWAP_HOME"
 icon = ExtResource("12_tt2f5")
 
@@ -364,6 +389,7 @@ position = Vector2(0, -540)
 offset_top = 182.0
 offset_right = 960.0
 offset_bottom = 251.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "ENTER_NAME_TEXT"
 label_settings = ExtResource("8_jt2ts")
 horizontal_alignment = 1
@@ -381,6 +407,7 @@ text = "PLAYER_2"
 offset_top = 671.0
 offset_right = 480.0
 offset_bottom = 740.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "CHOOSE_COLOR"
 label_settings = ExtResource("8_jt2ts")
 horizontal_alignment = 1
@@ -392,6 +419,7 @@ offset_left = 480.0
 offset_top = 671.0
 offset_right = 960.0
 offset_bottom = 740.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "DESTINATION_KEY"
 label_settings = ExtResource("8_jt2ts")
 horizontal_alignment = 1
@@ -409,6 +437,7 @@ offset_top = 797.0
 offset_right = 213.0
 offset_bottom = 855.0
 scale = Vector2(0.862, 0.862)
+theme_override_fonts/font = ExtResource("8_h3v82")
 icon = ExtResource("3_1rccx")
 
 [node name="GreenSelection2" type="Button" parent="Player2/SetupInterface2" unique_id=1762246778]
@@ -417,6 +446,7 @@ offset_top = 797.0
 offset_right = 273.0
 offset_bottom = 855.0
 scale = Vector2(0.862, 0.862)
+theme_override_fonts/font = ExtResource("8_h3v82")
 icon = ExtResource("4_ej3qc")
 
 [node name="WhiteSelection2" type="Button" parent="Player2/SetupInterface2" unique_id=841248557]
@@ -425,6 +455,7 @@ offset_top = 797.0
 offset_right = 333.0
 offset_bottom = 855.0
 scale = Vector2(0.862, 0.862)
+theme_override_fonts/font = ExtResource("8_h3v82")
 icon = ExtResource("6_oyqoo")
 
 [node name="YellowSelection2" type="Button" parent="Player2/SetupInterface2" unique_id=558293429]
@@ -433,6 +464,7 @@ offset_top = 857.0
 offset_right = 213.0
 offset_bottom = 915.0
 scale = Vector2(0.862, 0.862)
+theme_override_fonts/font = ExtResource("8_h3v82")
 icon = ExtResource("5_bs0r2")
 
 [node name="RedSelection2" type="Button" parent="Player2/SetupInterface2" unique_id=929520549]
@@ -441,6 +473,7 @@ offset_top = 857.0
 offset_right = 273.0
 offset_bottom = 915.0
 scale = Vector2(0.862, 0.862)
+theme_override_fonts/font = ExtResource("8_h3v82")
 icon = ExtResource("2_h3v82")
 
 [node name="BlackSelection2" type="Button" parent="Player2/SetupInterface2" unique_id=1798135849]
@@ -449,6 +482,7 @@ offset_top = 857.0
 offset_right = 333.0
 offset_bottom = 915.0
 scale = Vector2(0.862, 0.862)
+theme_override_fonts/font = ExtResource("8_h3v82")
 icon = ExtResource("7_8hybf")
 
 [node name="SecondaryLabel2" type="Label" parent="Player2/SetupInterface2" unique_id=1413934667]
@@ -456,6 +490,7 @@ offset_left = 551.0
 offset_top = 851.0
 offset_right = 813.0
 offset_bottom = 945.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "SECONDARY"
 label_settings = ExtResource("8_jt2ts")
 horizontal_alignment = 2
@@ -467,6 +502,7 @@ offset_top = 857.0
 offset_right = 890.0
 offset_bottom = 934.0
 theme = ExtResource("9_yu2pp")
+theme_override_fonts/font = ExtResource("8_h3v82")
 script = ExtResource("11_ph15y")
 action = "Player2"
 action_event_index = 1
@@ -478,6 +514,7 @@ offset_left = 551.0
 offset_top = 752.0
 offset_right = 813.0
 offset_bottom = 847.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "PRIMARY"
 label_settings = ExtResource("8_jt2ts")
 horizontal_alignment = 2
@@ -489,6 +526,7 @@ offset_top = 760.0
 offset_right = 890.0
 offset_bottom = 837.0
 theme = ExtResource("9_yu2pp")
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "2"
 script = ExtResource("11_ph15y")
 action = "Player2"
@@ -517,6 +555,7 @@ offset_bottom = 38.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("9_yu2pp")
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "READY"
 
 [node name="GameDisplay2" type="Node2D" parent="Player2" unique_id=2084841551]
@@ -524,10 +563,11 @@ visible = false
 
 [node name="HOME_CITY_TEXT" type="Label" parent="Player2/GameDisplay2" unique_id=926077899]
 offset_top = 800.0
-offset_right = 292.0
-offset_bottom = 896.0
+offset_right = 320.0
+offset_bottom = 949.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "HOME_CITY_TEXT"
-label_settings = SubResource("LabelSettings_8xife")
+label_settings = ExtResource("13_1rccx")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
@@ -536,8 +576,9 @@ autowrap_mode = 1
 offset_left = 292.0
 offset_right = 1021.0
 offset_bottom = 333.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "PREVIOUS_DESTINATION_TEXT"
-label_settings = SubResource("LabelSettings_8xife")
+label_settings = ExtResource("13_1rccx")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -545,8 +586,9 @@ vertical_alignment = 1
 offset_left = 292.0
 offset_right = 1009.0
 offset_bottom = 773.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "CURRENT_DESTINATION_TEXT"
-label_settings = SubResource("LabelSettings_8xife")
+label_settings = ExtResource("13_1rccx")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -555,14 +597,16 @@ offset_left = 292.0
 offset_top = 314.0
 offset_right = 960.0
 offset_bottom = 937.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "REWARD_TEXT"
-label_settings = SubResource("LabelSettings_8xife")
+label_settings = ExtResource("13_1rccx")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Player2Name" type="Label" parent="Player2/GameDisplay2" unique_id=1991860239]
 offset_right = 229.0
 offset_bottom = 102.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "Player1"
 label_settings = ExtResource("8_jt2ts")
 horizontal_alignment = 1
@@ -574,6 +618,7 @@ offset_top = 96.0
 offset_right = 102.0
 offset_bottom = 173.0
 theme = ExtResource("9_yu2pp")
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "1"
 
 [node name="Player2SecondaryKey" type="Button" parent="Player2/GameDisplay2" unique_id=1625818045]
@@ -582,20 +627,23 @@ offset_top = 96.0
 offset_right = 204.0
 offset_bottom = 173.0
 theme = ExtResource("9_yu2pp")
+theme_override_fonts/font = ExtResource("8_h3v82")
 button_mask = 0
 
 [node name="Player2HomeCitiesText" type="Label" parent="Player2/GameDisplay2" unique_id=1160154925]
 offset_top = 800.0
-offset_right = 292.0
+offset_right = 320.0
 offset_bottom = 1034.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 label_settings = SubResource("LabelSettings_o7w5e")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Player2HomeCityRegion" type="Label" parent="Player2/GameDisplay2" unique_id=1868910909]
 offset_top = 800.0
-offset_right = 292.0
+offset_right = 320.0
 offset_bottom = 1114.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 label_settings = SubResource("LabelSettings_o7w5e")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -604,6 +652,7 @@ vertical_alignment = 1
 offset_left = 292.0
 offset_right = 960.0
 offset_bottom = 538.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 label_settings = SubResource("LabelSettings_o7w5e")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -612,6 +661,7 @@ vertical_alignment = 1
 offset_left = 292.0
 offset_right = 417.0
 offset_bottom = 538.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 label_settings = SubResource("LabelSettings_o7w5e")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -621,6 +671,7 @@ offset_left = 292.0
 offset_top = 157.0
 offset_right = 960.0
 offset_bottom = 866.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 label_settings = SubResource("LabelSettings_o7w5e")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -630,6 +681,7 @@ offset_left = 292.0
 offset_top = 157.0
 offset_right = 417.0
 offset_bottom = 866.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 label_settings = SubResource("LabelSettings_o7w5e")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -639,6 +691,7 @@ offset_left = 292.0
 offset_top = 428.0
 offset_right = 960.0
 offset_bottom = 1048.0
+theme_override_fonts/font = ExtResource("8_h3v82")
 label_settings = SubResource("LabelSettings_o7w5e")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -650,6 +703,7 @@ offset_top = 586.5
 offset_right = 161.0
 offset_bottom = 663.5
 theme = ExtResource("9_yu2pp")
+theme_override_fonts/font = ExtResource("8_h3v82")
 text = "SWAP_HOME"
 icon = ExtResource("12_tt2f5")
 

@@ -1,6 +1,9 @@
 [gd_resource type="LabelSettings" format=3 uid="uid://bx1wvf64otkeh"]
 
+[ext_resource type="FontFile" uid="uid://d2k58oc2fuhno" path="res://fonts/NotoSansJP-SemiBold.ttf" id="1_bkl0y"]
+
 [resource]
+font = ExtResource("1_bkl0y")
 font_size = 100
 shadow_size = 30
 shadow_color = Color(0, 0, 0, 1)
